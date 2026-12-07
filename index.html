@@ -4,221 +4,370 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#fff0f3">
-    <meta name="description" content="Rhythm Chef - A colourful cooking rhythm game.">
-
-    <title>RHYTHM CHEF</title>
-
+    <title>Rhythm Chef</title>
     <link rel="stylesheet" href="style.css">
-    <script src="game.js" defer></script>
 </head>
 
 <body>
 
-    <!-- MAIN GAME CONTAINER -->
-    <main class="game-wrapper">
+<div class="game-screen">
 
-        <!-- GAME HEADER -->
-        <header class="game-header">
+    <!-- TOP BAR -->
+    <header class="top-bar">
+        <div class="game-logo">
+            <span class="logo-icon">♬</span>
+            <span>RHYTHM CHEF</span>
+        </div>
 
-            <div class="brand">
-                <div class="brand-icon">RC</div>
+        <button id="soundButton" class="sound-button" type="button">
+            <span id="soundIcon">♪</span>
+            <span id="soundLabel">Sound: OFF</span>
+        </button>
+    </header>
 
-                <div class="brand-details">
-                    <h1>RHYTHM CHEF</h1>
-                    <p>Cook it. Beat it. Serve it!</p>
+    <!-- PHASE 1: KITCHEN ENVIRONMENT -->
+    <main class="kitchen-scene">
+
+        <div class="kitchen-window">
+            <div class="window-sun"></div>
+            <div class="window-view">
+                <span>☁</span>
+                <span>☁</span>
+                <span>🌳</span>
+            </div>
+        </div>
+
+        <div class="kitchen-shelf">
+            <span>🫙</span>
+            <span>🌿</span>
+            <span>🧂</span>
+            <span>🍯</span>
+        </div>
+
+        <div class="kitchen-counter">
+            <div class="counter-items">
+                <span>🥕</span>
+                <span>🍅</span>
+                <span>🥬</span>
+                <span>🍋</span>
+                <span>🥣</span>
+            </div>
+        </div>
+
+        <div class="stove-area">
+            <div class="stove">
+                <div class="stove-top">
+                    <span></span>
+                    <span></span>
                 </div>
+                <div class="stove-body"></div>
             </div>
 
-            <div class="header-decoration" aria-hidden="true">
-                <span>♪</span>
-                <span>♫</span>
-                <span>♪</span>
+            <div class="cooking-pot">
+                <div class="pot-steam steam-one"></div>
+                <div class="pot-steam steam-two"></div>
+                <div class="pot-steam steam-three"></div>
+                <div class="pot-lid"></div>
+                <div class="pot-body"></div>
+                <div class="pot-handle"></div>
             </div>
+        </div>
 
-            <div class="level-indicator">
-                <span>LEVEL</span>
-                <strong id="levelDisplay">1</strong>
-            </div>
+        <!-- EXISTING CHEF CHARACTER -->
+        <div class="chef-area">
 
-        </header>
+            <div class="chef-character" id="chefCharacter">
 
-        <!-- GAME HUD -->
-        <section class="game-hud" aria-label="Game information">
-
-            <div class="hud-card score-card">
-                <div class="hud-icon" aria-hidden="true">★</div>
-                <div>
-                    <span class="hud-label">SCORE</span>
-                    <strong id="scoreDisplay">0</strong>
+                <div class="chef-hat">
+                    <span></span>
+                    <span></span>
+                    <span></span>
                 </div>
-            </div>
 
-            <div class="hud-card timer-card">
-                <div class="hud-icon" aria-hidden="true">◷</div>
-                <div>
-                    <span class="hud-label">TIME</span>
-                    <strong id="timerDisplay">00:00</strong>
-                </div>
-            </div>
-
-            <div class="hud-card level-card">
-                <div class="hud-icon" aria-hidden="true">✦</div>
-                <div>
-                    <span class="hud-label">CURRENT LEVEL</span>
-                    <strong id="hudLevelDisplay">Level 1</strong>
-                </div>
-            </div>
-
-        </section>
-
-        <!-- MAIN GAME STAGE -->
-        <section class="game-stage" aria-label="Rhythm Chef kitchen">
-
-            <!-- THE ONLY GAME CANVAS -->
-            <canvas
-                id="gameCanvas"
-                width="960"
-                height="540"
-                role="img"
-                aria-label="Colourful cartoon kitchen with ingredients, cooking equipment and Chef Bella">
-
-                Your browser does not support HTML5 Canvas.
-
-            </canvas>
-
-            <!-- THE ONLY START SCREEN -->
-            <div class="screen-overlay" id="startScreen">
-
-                <div class="start-card">
-
-                    <div class="start-decoration" aria-hidden="true">
-                        ✦
+                <div class="chef-head">
+                    <div class="chef-hair"></div>
+                    <div class="chef-face">
+                        <div class="chef-eyes">
+                            <span></span>
+                            <span></span>
+                        </div>
+                        <div class="chef-blush">
+                            <span></span>
+                            <span></span>
+                        </div>
+                        <div class="chef-smile"></div>
                     </div>
+                </div>
 
-                    <p class="welcome-text">WELCOME TO</p>
+                <div class="chef-neck"></div>
 
-                    <h2>RHYTHM CHEF</h2>
+                <div class="chef-body">
+                    <div class="chef-coat">
+                        <div class="coat-button"></div>
+                        <div class="coat-button"></div>
+                        <div class="coat-button"></div>
+                    </div>
+                    <div class="chef-arm arm-left"></div>
+                    <div class="chef-arm arm-right"></div>
+                </div>
 
-                    <p class="start-description">
-                        Get ready to cook up some rhythm!
-                    </p>
-
-                    <button
-                        type="button"
-                        id="startButton"
-                        class="primary-button">
-
-                        START GAME
-
-                    </button>
-
-                    <p class="start-hint">
-                        Your kitchen adventure begins here!
-                    </p>
-
+                <div class="chef-legs">
+                    <span></span>
+                    <span></span>
                 </div>
 
             </div>
 
-            <!-- GAME STATUS -->
-            <div
-                id="gameStatus"
-                class="game-status"
-                role="status"
-                aria-live="polite">
+            <div class="chef-shadow"></div>
 
-                Welcome, Chef!
-
+            <div class="chef-speech">
+                <p id="chefMessage">
+                    Welcome to my little kitchen!
+                </p>
             </div>
 
-        </section>
+        </div>
 
-        <!-- KITCHEN ACTION CONTROLS -->
-        <section class="action-section">
-
-            <div class="action-heading">
-                <h2>YOUR KITCHEN CONTROLS</h2>
-                <p>Four actions. One amazing chef!</p>
-            </div>
-
-            <div class="action-controls">
-
-                <button
-                    type="button"
-                    class="action-button chop-button"
-                    disabled
-                    aria-label="Chop action placeholder">
-
-                    <span class="action-icon" aria-hidden="true">✂</span>
-                    <span>CHOP</span>
-
-                </button>
-
-                <button
-                    type="button"
-                    class="action-button mix-button"
-                    disabled
-                    aria-label="Mix action placeholder">
-
-                    <span class="action-icon" aria-hidden="true">◉</span>
-                    <span>MIX</span>
-
-                </button>
-
-                <button
-                    type="button"
-                    class="action-button fry-button"
-                    disabled
-                    aria-label="Fry action placeholder">
-
-                    <span class="action-icon" aria-hidden="true">♨</span>
-                    <span>FRY</span>
-
-                </button>
-
-                <button
-                    type="button"
-                    class="action-button serve-button"
-                    disabled
-                    aria-label="Serve action placeholder">
-
-                    <span class="action-icon" aria-hidden="true">✧</span>
-                    <span>SERVE</span>
-
-                </button>
-
-            </div>
-
-            <p class="action-note">
-                Cooking controls will become available in future phases.
-            </p>
-
-        </section>
-
-        <!-- GAME FOOTER -->
-        <footer class="game-footer">
-
-            <p class="control-hint">
-                <span>ESC</span>
-                Pause / Resume
-            </p>
-
-            <button
-                type="button"
-                id="restartButton"
-                class="secondary-button"
-                hidden>
-
-                ↻ RESTART
-                <canvas id="gameCanvas"></canvas>
-                <script src="game.js"></script>
-
-            </button>
-
-        </footer>
+        <div class="kitchen-floor"></div>
 
     </main>
 
+    <!-- PHASE 2: MAIN MENU -->
+    <section id="mainMenu" class="screen main-menu">
+
+        <div class="menu-content">
+            <p class="eyebrow">A LITTLE MUSIC, A LITTLE MAGIC</p>
+
+            <h1>Rhythm<br><span>Chef</span></h1>
+
+            <p class="menu-subtitle">Cook to the Beat!</p>
+
+            <div class="menu-buttons">
+                <button id="playButton" class="primary-button" type="button">
+                    <span>▶</span> PLAY
+                </button>
+
+                <button id="settingsButton" class="secondary-button" type="button">
+                    ⚙ SETTINGS
+                </button>
+
+                <button id="howToPlayButton" class="secondary-button" type="button">
+                    ♫ HOW TO PLAY
+                </button>
+            </div>
+
+            <div class="menu-decoration">
+                <span>✦</span>
+                <span>🍓</span>
+                <span>♪</span>
+                <span>🍰</span>
+            </div>
+        </div>
+
+        <!-- SETTINGS PANEL -->
+        <div id="settingsPanel" class="modal-panel hidden">
+            <div class="modal-card">
+                <button class="modal-close" data-close type="button">×</button>
+
+                <p class="eyebrow">YOUR EXPERIENCE</p>
+                <h2>Settings</h2>
+
+                <div class="setting-row">
+                    <div>
+                        <strong>Game Sound</strong>
+                        <p>Music and sound effects</p>
+                    </div>
+
+                    <button id="settingsSoundButton"
+                            class="toggle-button"
+                            type="button">
+                        Sound: OFF
+                    </button>
+                </div>
+
+                <p class="settings-note">
+                    You can change the sound whenever you like.
+                </p>
+            </div>
+        </div>
+
+        <!-- HOW TO PLAY PANEL -->
+        <div id="instructionsPanel" class="modal-panel hidden">
+            <div class="modal-card instructions-card">
+                <button class="modal-close" data-close type="button">×</button>
+
+                <p class="eyebrow">A QUICK LITTLE GUIDE</p>
+                <h2>How to Play</h2>
+
+                <div class="instruction-item">
+                    <span>🎵</span>
+                    <div>
+                        <strong>Follow the Rhythm</strong>
+                        <p>Listen carefully to the musical cues.</p>
+                    </div>
+                </div>
+
+                <div class="instruction-item">
+                    <span>🥕</span>
+                    <div>
+                        <strong>Prepare Ingredients</strong>
+                        <p>Get ready to work with different ingredients.</p>
+                    </div>
+                </div>
+
+                <div class="instruction-item">
+                    <span>🍳</span>
+                    <div>
+                        <strong>Cook to the Beat</strong>
+                        <p>Keep your actions in time with the music.</p>
+                    </div>
+                </div>
+
+                <p class="settings-note">
+                    Your cooking adventure begins with Level 01!
+                </p>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- PHASE 3: LEVEL SELECTION -->
+    <section id="levelSelection" class="screen level-selection hidden">
+
+        <div class="level-heading">
+
+            <button id="backToMenu" class="back-button" type="button">
+                ← Main Menu
+            </button>
+
+            <p class="eyebrow">YOUR CULINARY JOURNEY</p>
+            <h2>Choose Your Recipe</h2>
+            <p>Three recipes. Three challenges. One little chef.</p>
+
+        </div>
+
+        <div class="level-cards">
+
+            <article class="level-card level-one">
+
+                <div class="level-art">
+                    <span>🍓</span>
+                    <span>🥞</span>
+                    <span>🍯</span>
+                </div>
+
+                <p class="level-number">LEVEL 01</p>
+                <h3>The First Recipe</h3>
+                <p class="level-description">
+                    A welcoming introduction to rhythm cooking.
+                </p>
+
+                <span class="difficulty beginner">★ Beginner</span>
+
+                <button class="level-play" data-level="1" type="button">
+                    Play Level →
+                </button>
+
+            </article>
+
+            <article class="level-card level-two">
+
+                <div class="level-art">
+                    <span>🍳</span>
+                    <span>🥕</span>
+                    <span>🥘</span>
+                </div>
+
+                <p class="level-number">LEVEL 02</p>
+                <h3>The Busy Kitchen</h3>
+                <p class="level-description">
+                    Faster musical cues and a busier kitchen.
+                </p>
+
+                <span class="difficulty intermediate">★★ Intermediate</span>
+
+                <button class="level-play" data-level="2" type="button">
+                    Play Level →
+                </button>
+
+            </article>
+
+            <article class="level-card level-three">
+
+                <div class="level-art">
+                    <span>👑</span>
+                    <span>🍰</span>
+                    <span>✨</span>
+                </div>
+
+                <p class="level-number">LEVEL 03</p>
+                <h3>The Master Chef Challenge</h3>
+                <p class="level-description">
+                    Complex rhythm patterns for the final challenge.
+                </p>
+
+                <span class="difficulty advanced">★★★ Advanced</span>
+
+                <button class="level-play" data-level="3" type="button">
+                    Play Level →
+                </button>
+
+            </article>
+
+        </div>
+
+        <div class="level-decoration" aria-hidden="true">
+            <span>✦</span>
+            <span>♫</span>
+            <span>🍋</span>
+            <span>✧</span>
+        </div>
+
+    </section>
+
+    <!-- PHASE 3: LEVEL INTRODUCTION -->
+    <section id="levelIntroduction" class="screen level-introduction hidden">
+
+        <button id="backToLevels" class="back-button intro-back" type="button">
+            ← All Levels
+        </button>
+
+        <div class="intro-card">
+
+            <p class="eyebrow">YOUR NEXT ADVENTURE</p>
+
+            <div id="introArtwork" class="intro-artwork">
+                🍓 🥞 🍯
+            </div>
+
+            <p id="introNumber" class="level-number">LEVEL 01</p>
+
+            <h2 id="introTitle">The First Recipe</h2>
+
+            <p id="introDescription">
+                A welcoming introduction to rhythm cooking.
+            </p>
+
+            <span id="introDifficulty" class="difficulty beginner">
+                ★ Beginner
+            </span>
+
+            <div class="coming-soon">
+                <span>✨</span>
+                Cooking gameplay coming in the next phase!
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer class="game-footer">
+        <span>Made with ♡ and a little rhythm</span>
+        <span>RHYTHM CHEF</span>
+    </footer>
+
+</div>
+
+<script src="game.js"></script>
 </body>
 </html>

@@ -1,859 +1,1181 @@
 
 /* =========================================
-   RHYTHM CHEF - PHASE 2
-   VISUAL INTERFACE AND KITCHEN DESIGN
-========================================= */
-
-
-/* =========================================
-   1. CSS VARIABLES
-========================================= */
-
-:root {
-    --coral: #FF8C9B;
-    --mint: #42CFC2;
-    --yellow: #FFD45C;
-    --purple: #8064C9;
-
-    --dark: #493C63;
-    --white: #FFFFFF;
-
-    --cream: #FFF9F0;
-    --peach: #FFE7DC;
-    --lavender: #F1ECFF;
-    --light-mint: #E5FAF7;
-
-    --shadow: 0 8px 25px rgba(73, 60, 99, 0.12);
-
-    --radius: 18px;
-}
-
-
-/* =========================================
-   2. GLOBAL RESET
+   RHYTHM CHEF
+   PHASES 01 + 02 + 03
 ========================================= */
 
 * {
-    box-sizing: border-box;
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
 }
 
-html {
-    min-height: 100%;
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
 }
 
 body {
-    min-height: 100vh;
-    padding: 24px 16px;
-
-    font-family:
-        "Trebuchet MS",
-        Arial,
-        sans-serif;
-
-    background:
-        radial-gradient(
-            circle at 10% 15%,
-            #FFE0E5,
-            transparent 30%
-        ),
-        radial-gradient(
-            circle at 90% 85%,
-            #DDFBF5,
-            transparent 30%
-        ),
-        #FFF0F3;
-
-    color: var(--dark);
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    overflow-x: hidden;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    background: #ead8bd;
+    color: #543c2d;
 }
-
-
-/* =========================================
-   3. MAIN GAME CONTAINER
-========================================= */
-
-.game-wrapper {
-    width: 100%;
-    max-width: 1050px;
-
-    padding: 22px;
-
-    background: rgba(255, 255, 255, 0.95);
-
-    border: 3px solid rgba(255, 140, 155, 0.25);
-    border-radius: 28px;
-
-    box-shadow: var(--shadow);
-}
-
-
-/* =========================================
-   4. HEADER
-========================================= */
-
-.game-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-
-    gap: 15px;
-
-    margin-bottom: 22px;
-}
-
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.brand-icon {
-    width: 52px;
-    height: 52px;
-
-    border-radius: 16px;
-
-    background: var(--coral);
-    color: var(--white);
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    font-size: 20px;
-    font-weight: 900;
-
-    box-shadow: 0 5px 12px rgba(255, 140, 155, 0.3);
-}
-
-.brand h1 {
-    font-size: clamp(19px, 3vw, 27px);
-    font-weight: 900;
-    letter-spacing: 1px;
-}
-
-.brand p {
-    margin-top: 4px;
-
-    font-size: 12px;
-    color: #9587A7;
-}
-
-.header-decoration {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-
-    color: var(--purple);
-    font-size: 25px;
-}
-
-.header-decoration span:nth-child(2) {
-    color: var(--coral);
-    font-size: 32px;
-}
-
-.header-decoration span:nth-child(3) {
-    color: var(--mint);
-}
-
-.level-indicator {
-    background: var(--lavender);
-
-    padding: 10px 18px;
-
-    border-radius: 14px;
-
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.level-indicator span {
-    font-size: 11px;
-    font-weight: bold;
-    color: var(--purple);
-}
-
-.level-indicator strong {
-    font-size: 23px;
-    color: var(--purple);
-}
-
-
-/* =========================================
-   5. HUD
-========================================= */
-
-.game-hud {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-
-    gap: 14px;
-
-    margin-bottom: 18px;
-}
-
-.hud-card {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    gap: 12px;
-
-    padding: 12px;
-
-    border: 2px solid #FFE9A7;
-    border-radius: 15px;
-
-    background: #FFF7E2;
-}
-
-.score-card {
-    background: #FFF7E2;
-    border-color: #FFE9A7;
-}
-
-.timer-card {
-    background: var(--light-mint);
-    border-color: #B9EEE7;
-}
-
-.level-card {
-    background: var(--lavender);
-    border-color: #D8CBFF;
-}
-
-.hud-icon {
-    width: 34px;
-    height: 34px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    border-radius: 11px;
-
-    background: rgba(255, 255, 255, 0.75);
-
-    font-size: 21px;
-    color: var(--purple);
-}
-
-.score-card .hud-icon {
-    color: #E7A82B;
-}
-
-.timer-card .hud-icon {
-    color: #249E92;
-}
-
-.hud-label {
-    display: block;
-
-    font-size: 10px;
-    font-weight: 800;
-
-    letter-spacing: 1px;
-
-    color: #96869E;
-
-    margin-bottom: 5px;
-}
-
-.hud-card strong {
-    font-size: 21px;
-    color: var(--dark);
-}
-
-
-/* =========================================
-   6. GAME STAGE
-========================================= */
-
-.game-stage {
-    position: relative;
-
-    width: 100%;
-
-    aspect-ratio: 16 / 9;
-
-    overflow: hidden;
-
-    background: var(--peach);
-
-    border: 4px solid #FFE0A0;
-    border-radius: 20px;
-
-    box-shadow:
-        inset 0 0 15px rgba(73, 60, 99, 0.08),
-        0 5px 15px rgba(73, 60, 99, 0.08);
-}
-
-#gameCanvas {
-    display: block;
-
-    width: 100%;
-    height: 100%;
-}
-
-
-/* =========================================
-   7. START SCREEN
-========================================= */
-
-.screen-overlay {
-    position: absolute;
-    inset: 0;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    padding: 15px;
-
-    background: rgba(73, 60, 99, 0.22);
-
-    backdrop-filter: blur(3px);
-
-    z-index: 5;
-}
-
-.start-card {
-    position: relative;
-
-    width: min(90%, 420px);
-
-    padding: 35px 25px;
-
-    background: var(--white);
-
-    border: 4px solid #FFE0A0;
-    border-radius: 25px;
-
-    text-align: center;
-
-    box-shadow: 0 12px 35px rgba(73, 60, 99, 0.2);
-}
-
-.start-decoration {
-    color: var(--yellow);
-    font-size: 35px;
-    margin-bottom: 8px;
-}
-
-.welcome-text {
-    font-size: 11px;
-    font-weight: 900;
-    letter-spacing: 3px;
-    color: var(--mint);
-}
-
-.start-card h2 {
-    margin: 12px 0;
-
-    font-size: clamp(25px, 5vw, 38px);
-
-    font-weight: 900;
-    color: var(--coral);
-}
-
-.start-description {
-    color: #8E829C;
-    font-size: 14px;
-
-    margin-bottom: 25px;
-}
-
-.start-hint {
-    margin-top: 18px;
-
-    font-size: 11px;
-    color: #A69BAF;
-}
-
-
-/* =========================================
-   8. BUTTONS
-========================================= */
 
 button {
     font-family: inherit;
-    cursor: pointer;
-
-    border: none;
-
-    transition:
-        transform 0.2s ease,
-        box-shadow 0.2s ease,
-        background 0.2s ease;
-}
-
-.primary-button {
-    width: 100%;
-
-    padding: 15px 25px;
-
-    background: var(--coral);
-    color: var(--white);
-
-    border-radius: 14px;
-
-    font-size: 15px;
-    font-weight: 900;
-    letter-spacing: 1px;
-
-    box-shadow: 0 5px 0 #E46F80;
-}
-
-.primary-button:hover {
-    background: #FF7588;
-    transform: translateY(-2px);
-}
-
-.primary-button:active {
-    transform: translateY(3px);
-    box-shadow: 0 2px 0 #E46F80;
-}
-
-.secondary-button {
-    padding: 11px 22px;
-
-    background: var(--purple);
-    color: var(--white);
-
-    border-radius: 12px;
-
-    font-size: 12px;
-    font-weight: 900;
-
-    box-shadow: 0 4px 0 #6046A7;
-}
-
-.secondary-button:hover {
-    background: #6E54BA;
-    transform: translateY(-2px);
-}
-
-.secondary-button:active {
-    transform: translateY(2px);
 }
 
 button:focus-visible {
-    outline: 3px solid var(--mint);
-    outline-offset: 4px;
+    outline: 3px solid #b98c56;
+    outline-offset: 3px;
 }
 
-
-/* =========================================
-   9. GAME STATUS
-========================================= */
-
-.game-status {
-    position: absolute;
-
-    left: 50%;
-    bottom: 14px;
-
-    transform: translateX(-50%);
-
-    max-width: 90%;
-
-    padding: 9px 18px;
-
-    border-radius: 20px;
-
-    background: rgba(255, 255, 255, 0.92);
-
-    color: var(--dark);
-
-    font-size: 12px;
-    font-weight: bold;
-
-    text-align: center;
-
-    pointer-events: none;
-    z-index: 3;
-}
-
-
-/* =========================================
-   10. ACTION CONTROL SECTION
-========================================= */
-
-.action-section {
-    margin-top: 24px;
-
-    padding: 18px;
-
-    background: #FFF9F5;
-
-    border: 2px solid #F6E7E2;
-    border-radius: 20px;
-}
-
-.action-heading {
-    text-align: center;
-    margin-bottom: 17px;
-}
-
-.action-heading h2 {
-    font-size: 14px;
-    font-weight: 900;
-    letter-spacing: 1px;
-
-    color: var(--dark);
-}
-
-.action-heading p {
-    margin-top: 5px;
-
-    font-size: 11px;
-    color: #A397A8;
-}
-
-.action-controls {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-
-    gap: 14px;
-}
-
-.action-button {
-    min-height: 76px;
-
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-
-    gap: 6px;
-
-    border-radius: 15px;
-
-    font-size: 12px;
-    font-weight: 900;
-    letter-spacing: 1px;
-
-    color: var(--dark);
-
-    border: 2px solid transparent;
-    box-shadow: 0 4px 0 rgba(73, 60, 99, 0.12);
-
-    cursor: not-allowed;
-}
-
-.action-button:disabled {
-    opacity: 1;
-}
-
-.action-icon {
-    font-size: 25px;
-    line-height: 1;
-}
-
-.chop-button {
-    background: #FFE5E9;
-    border-color: #FFC5CE;
-}
-
-.chop-button .action-icon {
-    color: #E46F80;
-}
-
-.mix-button {
-    background: #DDF8F3;
-    border-color: #B4EBE1;
-}
-
-.mix-button .action-icon {
-    color: #249E92;
-}
-
-.fry-button {
-    background: #FFF1C9;
-    border-color: #FFE09A;
-}
-
-.fry-button .action-icon {
-    color: #D99A25;
-}
-
-.serve-button {
-    background: #EDE5FF;
-    border-color: #D4C5FF;
-}
-
-.serve-button .action-icon {
-    color: var(--purple);
-}
-
-.action-note {
-    text-align: center;
-
-    margin-top: 14px;
-
-    font-size: 10px;
-    color: #A397A8;
-}
-
-
-/* =========================================
-   11. FOOTER
-========================================= */
-
-.game-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-
-    gap: 12px;
-
-    margin-top: 18px;
-}
-
-.control-hint {
-    font-size: 12px;
-    color: #94869F;
-}
-
-.control-hint span {
-    display: inline-block;
-
-    padding: 5px 9px;
-
-    margin-right: 5px;
-
-    border-radius: 7px;
-
-    background: var(--lavender);
-    color: var(--purple);
-
-    font-weight: 900;
-}
-
-
-/* =========================================
-   12. HIDDEN ELEMENTS
-========================================= */
-
-[hidden] {
+.hidden {
     display: none !important;
 }
 
-
 /* =========================================
-   13. TABLET RESPONSIVENESS
+   MAIN GAME CONTAINER
 ========================================= */
 
-@media (max-width: 760px) {
-
-    body {
-        padding: 15px 10px;
-    }
-
-    .game-wrapper {
-        padding: 15px;
-    }
-
-    .header-decoration {
-        display: none;
-    }
-
-    .action-controls {
-        gap: 9px;
-    }
-
-    .action-button {
-        min-height: 68px;
-    }
-
+.game-screen {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+    background: #f5e8d3;
 }
 
+.top-bar {
+    position: absolute;
+    z-index: 30;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 65px;
+    padding: 0 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 249, 236, 0.94);
+    border-bottom: 1px solid rgba(117, 81, 48, 0.12);
+}
+
+.game-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: Georgia, serif;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #63462e;
+}
+
+.logo-icon {
+    color: #b58b4f;
+    font-size: 25px;
+}
+
+.sound-button {
+    border: 1px solid #d7bd9b;
+    border-radius: 30px;
+    padding: 9px 17px;
+    background: #fffaf1;
+    color: #684b32;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.sound-button:hover {
+    background: #f0dfc5;
+}
 
 /* =========================================
-   14. MOBILE RESPONSIVENESS
+   KITCHEN ENVIRONMENT — PHASE 1
 ========================================= */
 
+.kitchen-scene {
+    position: absolute;
+    inset: 65px 0 35px;
+    overflow: hidden;
+    background:
+        linear-gradient(
+            to bottom,
+            #f5e7cf 0%,
+            #ead8b9 65%,
+            #c9a47b 65%,
+            #b78d65 100%
+        );
+}
+
+.kitchen-window {
+    position: absolute;
+    top: 8%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(300px, 32vw);
+    height: 210px;
+    border: 12px solid #fff2dc;
+    border-radius: 8px;
+    background: #b8d6d0;
+    box-shadow: 0 7px 18px rgba(83, 55, 32, 0.12);
+    overflow: hidden;
+}
+
+.window-sun {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    right: 25px;
+    top: 20px;
+    border-radius: 50%;
+    background: #f5d28c;
+}
+
+.window-view {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    padding: 20px;
+    font-size: 35px;
+}
+
+.kitchen-shelf {
+    position: absolute;
+    top: 8%;
+    left: 5%;
+    width: 25%;
+    height: 12px;
+    border-radius: 5px;
+    background: #986d4b;
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    padding-bottom: 12px;
+}
+
+.kitchen-shelf span {
+    font-size: 28px;
+}
+
+.kitchen-counter {
+    position: absolute;
+    bottom: 22%;
+    right: 4%;
+    width: 36%;
+    height: 18px;
+    background: #a77b54;
+    border-radius: 5px;
+}
+
+.counter-items {
+    display: flex;
+    justify-content: space-around;
+    transform: translateY(-40px);
+    font-size: 30px;
+}
+
+.kitchen-floor {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 17%;
+    background:
+        repeating-linear-gradient(
+            90deg,
+            transparent 0 95px,
+            rgba(105, 69, 42, 0.12) 96px 98px
+        ),
+        #b98f68;
+    border-top: 8px solid #d7b48c;
+}
+
+/* =========================================
+   STOVE AND POT
+========================================= */
+
+.stove-area {
+    position: absolute;
+    bottom: 18%;
+    left: 8%;
+    width: 230px;
+    height: 170px;
+}
+
+.stove {
+    position: absolute;
+    bottom: 0;
+    width: 190px;
+    height: 95px;
+}
+
+.stove-top {
+    height: 17px;
+    border-radius: 8px;
+    background: #75675a;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.stove-top span {
+    width: 50px;
+    height: 8px;
+    background: #302c29;
+    border-radius: 50%;
+}
+
+.stove-body {
+    height: 78px;
+    background: #f1e5d3;
+    border: 4px solid #b79a7b;
+    border-radius: 5px;
+}
+
+.cooking-pot {
+    position: absolute;
+    left: 25px;
+    bottom: 83px;
+    width: 100px;
+    height: 75px;
+}
+
+.pot-body {
+    position: absolute;
+    bottom: 0;
+    width: 90px;
+    height: 58px;
+    background: linear-gradient(90deg, #9b7656, #d3ad7f, #927052);
+    border-radius: 10px 10px 28px 28px;
+}
+
+.pot-lid {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    width: 80px;
+    height: 12px;
+    border-radius: 50%;
+    background: #71573f;
+    z-index: 2;
+}
+
+.pot-handle {
+    position: absolute;
+    right: -12px;
+    top: 20px;
+    width: 22px;
+    height: 25px;
+    border: 7px solid #71573f;
+    border-left: 0;
+    border-radius: 0 10px 10px 0;
+}
+
+.pot-steam {
+    position: absolute;
+    z-index: 3;
+    top: -25px;
+    width: 10px;
+    height: 25px;
+    border-left: 3px solid rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    animation: steam 2s ease-in-out infinite;
+}
+
+.steam-one { left: 20px; }
+.steam-two { left: 45px; animation-delay: 0.5s; }
+.steam-three { left: 68px; animation-delay: 1s; }
+
+@keyframes steam {
+    0% { opacity: 0; transform: translateY(8px); }
+    50% { opacity: 0.8; }
+    100% { opacity: 0; transform: translateY(-15px); }
+}
+
+/* =========================================
+   CHEF CHARACTER — PHASE 1
+========================================= */
+
+.chef-area {
+    position: absolute;
+    bottom: 10%;
+    right: 17%;
+    width: 210px;
+    height: 370px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    z-index: 2;
+}
+
+.chef-character {
+    position: relative;
+    width: 155px;
+    height: 330px;
+    animation: chefIdle 3.5s ease-in-out infinite;
+    transform-origin: bottom center;
+}
+
+@keyframes chefIdle {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+.chef-hat {
+    position: absolute;
+    top: 0;
+    left: 43px;
+    width: 70px;
+    height: 55px;
+    z-index: 4;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+}
+
+.chef-hat span {
+    position: absolute;
+    bottom: 0;
+    width: 27px;
+    height: 40px;
+    background: #fffaf0;
+    border: 2px solid #e5d7c3;
+    border-radius: 50% 50% 10% 10%;
+}
+
+.chef-hat span:nth-child(1) { left: 0; }
+.chef-hat span:nth-child(2) {
+    left: 21px;
+    height: 52px;
+}
+.chef-hat span:nth-child(3) { right: 0; }
+
+.chef-head {
+    position: absolute;
+    top: 43px;
+    left: 34px;
+    width: 88px;
+    height: 90px;
+    z-index: 3;
+}
+
+.chef-hair {
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    width: 100px;
+    height: 92px;
+    background: #49352b;
+    border-radius: 48% 48% 35% 35%;
+}
+
+.chef-face {
+    position: absolute;
+    top: 10px;
+    left: 5px;
+    width: 78px;
+    height: 78px;
+    background: #eec39e;
+    border-radius: 45% 45% 48% 48%;
+}
+
+.chef-eyes {
+    position: absolute;
+    top: 32px;
+    left: 19px;
+    display: flex;
+    gap: 23px;
+}
+
+.chef-eyes span {
+    width: 6px;
+    height: 8px;
+    background: #49352b;
+    border-radius: 50%;
+    animation: blink 4s infinite;
+}
+
+@keyframes blink {
+    0%, 46%, 50%, 100% { transform: scaleY(1); }
+    48% { transform: scaleY(0.1); }
+}
+
+.chef-blush {
+    position: absolute;
+    top: 45px;
+    left: 8px;
+    width: 62px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.chef-blush span {
+    width: 12px;
+    height: 7px;
+    border-radius: 50%;
+    background: #df8e83;
+    opacity: 0.65;
+}
+
+.chef-smile {
+    position: absolute;
+    bottom: 12px;
+    left: 32px;
+    width: 15px;
+    height: 8px;
+    border-bottom: 2px solid #9a5147;
+    border-radius: 50%;
+}
+
+.chef-neck {
+    position: absolute;
+    top: 125px;
+    left: 67px;
+    width: 25px;
+    height: 24px;
+    background: #e9b891;
+}
+
+.chef-body {
+    position: absolute;
+    top: 145px;
+    left: 24px;
+    width: 110px;
+    height: 130px;
+}
+
+.chef-coat {
+    position: absolute;
+    inset: 0;
+    background: #fff9ed;
+    border: 3px solid #e1d1b9;
+    border-radius: 25px 25px 12px 12px;
+    z-index: 2;
+}
+
+.coat-button {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #b88c56;
+    margin: 18px auto;
+}
+
+.chef-arm {
+    position: absolute;
+    top: 12px;
+    width: 28px;
+    height: 95px;
+    background: #fff9ed;
+    border: 3px solid #e1d1b9;
+    border-radius: 20px;
+    z-index: 1;
+}
+
+.arm-left {
+    left: -17px;
+    transform: rotate(12deg);
+}
+
+.arm-right {
+    right: -17px;
+    transform: rotate(-12deg);
+}
+
+.chef-legs {
+    position: absolute;
+    bottom: 0;
+    left: 48px;
+    display: flex;
+    gap: 15px;
+}
+
+.chef-legs span {
+    width: 22px;
+    height: 55px;
+    background: #715b4b;
+    border-radius: 8px;
+}
+
+.chef-shadow {
+    position: absolute;
+    bottom: -5px;
+    width: 140px;
+    height: 18px;
+    background: rgba(67, 45, 30, 0.2);
+    border-radius: 50%;
+}
+
+.chef-speech {
+    position: absolute;
+    right: -130px;
+    top: 35px;
+    width: 190px;
+    padding: 14px;
+    background: #fffaf0;
+    border-radius: 15px 15px 15px 3px;
+    box-shadow: 0 5px 15px rgba(72, 49, 29, 0.12);
+    font-family: Georgia, serif;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #76573b;
+}
+
+/* =========================================
+   CHEF REACTION
+========================================= */
+
+.chef-character.chef-reaction {
+    animation: chefWelcome 0.7s ease;
+}
+
+@keyframes chefWelcome {
+    0% { transform: translateY(0) rotate(0); }
+    30% { transform: translateY(-15px) rotate(-5deg); }
+    60% { transform: translateY(-5px) rotate(5deg); }
+    100% { transform: translateY(0) rotate(0); }
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.game-footer {
+    position: absolute;
+    z-index: 30;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 35px;
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(255, 249, 236, 0.92);
+    color: #92775b;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+/* =========================================
+   SCREEN BASE
+========================================= */
+
+.screen {
+    position: absolute;
+    z-index: 10;
+    inset: 65px 0 35px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* =========================================
+   MAIN MENU — PHASE 2
+========================================= */
+
+.main-menu {
+    display: flex;
+    align-items: center;
+    padding: 35px 9%;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(250, 239, 219, 0.97) 0%,
+            rgba(250, 239, 219, 0.91) 42%,
+            rgba(250, 239, 219, 0.16) 76%,
+            rgba(250, 239, 219, 0.05) 100%
+        );
+}
+
+.main-menu.hidden {
+    display: none !important;
+}
+
+.menu-content {
+    width: min(430px, 52%);
+    position: relative;
+    z-index: 3;
+    animation: menuAppear 0.7s ease both;
+}
+
+@keyframes menuAppear {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.eyebrow {
+    color: #a87945;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 14px;
+}
+
+.menu-content h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(48px, 7vw, 82px);
+    line-height: 0.94;
+    color: #563b2a;
+}
+
+.menu-content h1 span {
+    color: #a77743;
+    font-style: italic;
+}
+
+.menu-subtitle {
+    margin: 18px 0 28px;
+    font-family: Georgia, serif;
+    font-size: 21px;
+    color: #947254;
+    letter-spacing: 2px;
+}
+
+.menu-buttons {
+    width: min(270px, 100%);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.primary-button,
+.secondary-button {
+    border-radius: 30px;
+    padding: 14px 20px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    transition: 0.25s ease;
+}
+
+.primary-button {
+    background: #856143;
+    border: 1px solid #856143;
+    color: #fff8ed;
+    box-shadow: 0 7px 16px rgba(92, 61, 37, 0.2);
+}
+
+.primary-button:hover {
+    background: #65472f;
+    transform: translateY(-3px);
+}
+
+.primary-button span {
+    margin-right: 8px;
+}
+
+.secondary-button {
+    background: rgba(255, 250, 240, 0.85);
+    border: 1px solid #d9c3a4;
+    color: #705136;
+}
+
+.secondary-button:hover {
+    background: #f0dfc5;
+    transform: translateX(4px);
+}
+
+.menu-decoration {
+    margin-top: 30px;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    color: #b58b55;
+    font-size: 23px;
+}
+
+.menu-decoration span:nth-child(even) {
+    animation: floatDecoration 3s ease-in-out infinite alternate;
+}
+
+@keyframes floatDecoration {
+    to { transform: translateY(-8px) rotate(8deg); }
+}
+
+/* =========================================
+   SETTINGS AND HOW TO PLAY MODALS
+========================================= */
+
+.modal-panel {
+    position: absolute;
+    inset: 0;
+    z-index: 15;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgba(53, 38, 25, 0.38);
+    backdrop-filter: blur(5px);
+}
+
+.modal-card {
+    position: relative;
+    width: min(430px, 100%);
+    padding: 35px;
+    border-radius: 25px;
+    background: #fff8ec;
+    box-shadow: 0 20px 55px rgba(47, 32, 19, 0.25);
+    animation: menuAppear 0.3s ease both;
+}
+
+.modal-card h2 {
+    font-family: Georgia, serif;
+    font-size: 34px;
+    color: #63462e;
+    margin-bottom: 25px;
+}
+
+.modal-close {
+    position: absolute;
+    top: 12px;
+    right: 17px;
+    border: none;
+    background: transparent;
+    font-size: 28px;
+    color: #8d6e4d;
+    cursor: pointer;
+}
+
+.setting-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+    border-top: 1px solid #eadcc7;
+    border-bottom: 1px solid #eadcc7;
+}
+
+.setting-row strong {
+    color: #62472f;
+}
+
+.setting-row p,
+.settings-note {
+    font-size: 12px;
+    line-height: 1.6;
+    color: #9a8064;
+    margin-top: 5px;
+}
+
+.toggle-button {
+    border: 0;
+    border-radius: 25px;
+    padding: 10px 14px;
+    background: #806044;
+    color: white;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.instruction-item {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    padding: 13px 0;
+    border-bottom: 1px solid #eadcc7;
+}
+
+.instruction-item > span {
+    font-size: 26px;
+}
+
+.instruction-item strong {
+    font-size: 14px;
+    color: #684a31;
+}
+
+.instruction-item p {
+    font-size: 12px;
+    color: #957b5e;
+    margin-top: 4px;
+}
+
+/* =========================================
+   LEVEL SELECTION — PHASE 3
+========================================= */
+
+.level-selection {
+    padding: 30px clamp(18px, 5vw, 65px);
+    background:
+        radial-gradient(circle at 10% 15%, #fff5df 0, transparent 32%),
+        radial-gradient(circle at 90% 85%, #e9d4b8 0, transparent 35%),
+        #f6ead6;
+}
+
+.level-heading {
+    position: relative;
+    text-align: center;
+    margin: 0 auto 30px;
+}
+
+.level-heading h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(32px, 5vw, 49px);
+    color: #563d2d;
+    margin: 5px 0 8px;
+}
+
+.level-heading > p:last-child {
+    color: #94785b;
+    font-size: 13px;
+}
+
+.back-button {
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 10px 17px;
+    border: 1px solid #d5b995;
+    border-radius: 25px;
+    background: #fffaf0;
+    color: #705238;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.back-button:hover {
+    background: #edddc4;
+    transform: translateX(-3px);
+}
+
+.level-cards {
+    width: min(1120px, 100%);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 23px;
+}
+
+.level-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    padding: 22px;
+    border: 1px solid rgba(119, 83, 48, 0.12);
+    border-radius: 23px;
+    box-shadow: 0 12px 30px rgba(93, 62, 36, 0.12);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: menuAppear 0.5s ease both;
+}
+
+.level-card:nth-child(2) { animation-delay: 0.1s; }
+.level-card:nth-child(3) { animation-delay: 0.2s; }
+
+.level-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 19px 35px rgba(93, 62, 36, 0.19);
+}
+
+.level-one {
+    background: linear-gradient(145deg, #fff8e9, #f4dfc5);
+}
+
+.level-two {
+    background: linear-gradient(145deg, #fff5e3, #e9d8b2);
+}
+
+.level-three {
+    background: linear-gradient(145deg, #f8f0dd, #dce2c8);
+}
+
+.level-art {
+    width: 100%;
+    min-height: 125px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    border-radius: 17px;
+    background: rgba(255, 255, 255, 0.43);
+    margin-bottom: 20px;
+    font-size: clamp(32px, 4vw, 48px);
+}
+
+.level-number {
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: #a27645;
+}
+
+.level-card h3 {
+    margin: 10px 0;
+    font-family: Georgia, serif;
+    font-size: clamp(19px, 2vw, 24px);
+    color: #5c412e;
+}
+
+.level-description {
+    min-height: 45px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #8d7459;
+}
+
+.difficulty {
+    display: inline-block;
+    margin: 14px 0 18px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.beginner { color: #75905e; }
+.intermediate { color: #b17d3d; }
+.advanced { color: #9b6953; }
+
+.level-play {
+    width: 100%;
+    margin-top: auto;
+    padding: 12px;
+    border: 0;
+    border-radius: 25px;
+    background: #806044;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.level-play:hover {
+    background: #5d422e;
+    transform: scale(1.025);
+}
+
+.level-decoration {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.level-decoration span {
+    position: absolute;
+    color: #b28c59;
+    opacity: 0.25;
+    font-size: 25px;
+}
+
+.level-decoration span:nth-child(1) { top: 20%; left: 3%; }
+.level-decoration span:nth-child(2) { top: 60%; right: 4%; }
+.level-decoration span:nth-child(3) { bottom: 8%; left: 12%; }
+.level-decoration span:nth-child(4) { top: 12%; right: 12%; }
+
+/* =========================================
+   LEVEL INTRODUCTION — PHASE 3
+========================================= */
+
+.level-introduction {
+    display: grid;
+    place-items: center;
+    padding: 25px;
+    background:
+        radial-gradient(circle at 15% 20%, #fff5df 0, transparent 35%),
+        #f4e6d0;
+}
+
+.intro-back {
+    top: 25px;
+    left: 30px;
+}
+
+.intro-card {
+    width: min(540px, 100%);
+    padding: 35px;
+    border: 1px solid rgba(119, 83, 48, 0.12);
+    border-radius: 27px;
+    background: rgba(255, 250, 239, 0.94);
+    box-shadow: 0 15px 40px rgba(93, 62, 36, 0.14);
+    text-align: center;
+    animation: menuAppear 0.4s ease both;
+}
+
+.intro-artwork {
+    margin: 20px 0;
+    font-size: clamp(55px, 8vw, 82px);
+}
+
+.intro-card h2 {
+    margin: 10px 0;
+    font-family: Georgia, serif;
+    font-size: clamp(28px, 5vw, 39px);
+    color: #5b402d;
+}
+
+.intro-card > p:not(.eyebrow, .level-number) {
+    color: #8d7459;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 12px 0;
+}
+
+.coming-soon {
+    margin-top: 28px;
+    padding: 14px;
+    border-radius: 13px;
+    background: #f0e4d0;
+    color: #806044;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 900px) {
+    .level-cards {
+        grid-template-columns: 1fr;
+        max-width: 480px;
+        padding-bottom: 25px;
+    }
+
+    .level-selection {
+        overflow-y: auto;
+    }
+
+    .level-heading {
+        padding-top: 48px;
+    }
+
+    .level-art {
+        min-height: 95px;
+    }
+
+    .level-description {
+        min-height: auto;
+    }
+
+    .chef-area {
+        right: 8%;
+        transform: scale(0.85);
+        transform-origin: bottom right;
+    }
+
+    .stove-area {
+        left: 3%;
+        transform: scale(0.8);
+        transform-origin: bottom left;
+    }
+}
+
 @media (max-width: 600px) {
-
-    body {
-        padding: 12px 8px;
-        align-items: flex-start;
+    .top-bar {
+        height: 55px;
+        padding: 0 15px;
     }
 
-    .game-wrapper {
-        padding: 12px;
-        border-radius: 20px;
-    }
-
-    .game-header {
-        margin-bottom: 15px;
-    }
-
-    .brand-icon {
-        width: 42px;
-        height: 42px;
-        font-size: 16px;
-    }
-
-    .brand h1 {
-        font-size: 18px;
-    }
-
-    .brand p {
-        font-size: 10px;
-    }
-
-    .game-hud {
-        gap: 7px;
-    }
-
-    .hud-card {
-        padding: 8px 5px;
-        gap: 5px;
-    }
-
-    .hud-icon {
-        width: 25px;
-        height: 25px;
-        font-size: 15px;
-    }
-
-    .hud-card strong {
-        font-size: 15px;
-    }
-
-    .hud-label {
-        font-size: 8px;
-    }
-
-    .level-indicator {
-        padding: 8px 11px;
-        gap: 6px;
-    }
-
-    .level-indicator strong {
-        font-size: 18px;
-    }
-
-    .level-indicator span {
-        font-size: 9px;
-    }
-
-    .game-stage {
-        border-width: 2px;
-        border-radius: 13px;
-    }
-
-    .start-card {
-        padding: 15px 12px;
-        border-width: 2px;
-        border-radius: 15px;
-    }
-
-    .start-decoration {
-        font-size: 20px;
-        margin-bottom: 3px;
-    }
-
-    .start-card h2 {
-        margin: 6px 0;
-    }
-
-    .start-description {
-        font-size: 11px;
-        margin-bottom: 12px;
-    }
-
-    .primary-button {
-        padding: 10px;
+    .game-logo {
         font-size: 12px;
+        letter-spacing: 1px;
     }
 
-    .start-hint {
-        margin-top: 8px;
-        font-size: 9px;
-    }
-
-    .game-status {
-        bottom: 5px;
-        padding: 5px 10px;
-        font-size: 9px;
-    }
-
-    .action-section {
-        margin-top: 14px;
-        padding: 12px 8px;
-    }
-
-    .action-heading h2 {
+    .sound-button {
+        padding: 8px 10px;
         font-size: 11px;
     }
 
-    .action-controls {
-        gap: 6px;
-    }
-
-    .action-button {
-        min-height: 58px;
-        gap: 4px;
-
-        font-size: 9px;
-        letter-spacing: 0.4px;
-    }
-
-    .action-icon {
-        font-size: 20px;
-    }
-
-    .action-note {
-        font-size: 9px;
+    .kitchen-scene {
+        inset: 55px 0 30px;
     }
 
     .game-footer {
-        margin-top: 12px;
-    }
-
-    .control-hint {
-        font-size: 10px;
-    }
-
-}
-
-
-/* =========================================
-   15. SMALL MOBILE SCREENS
-========================================= */
-
-@media (max-width: 360px) {
-
-    .brand h1 {
-        font-size: 16px;
-    }
-
-    .brand p {
-        font-size: 9px;
-    }
-
-    .game-hud {
-        gap: 4px;
-    }
-
-    .hud-card {
-        flex-direction: column;
-        gap: 3px;
-    }
-
-    .action-button {
+        height: 30px;
         font-size: 8px;
     }
 
+    .screen {
+        inset: 55px 0 30px;
+    }
+
+    .main-menu {
+        padding: 25px 7%;
+        background: linear-gradient(
+            90deg,
+            rgba(250, 239, 219, 0.97),
+            rgba(250, 239, 219, 0.82)
+        );
+    }
+
+    .menu-content {
+        width: 75%;
+    }
+
+    .menu-content h1 {
+        font-size: clamp(45px, 12vw, 65px);
+    }
+
+    .chef-area {
+        right: -15px;
+        transform: scale(0.62);
+        transform-origin: bottom right;
+    }
+
+    .chef-speech {
+        display: none;
+    }
+
+    .kitchen-window {
+        width: 42%;
+        height: 150px;
+    }
+
+    .stove-area {
+        transform: scale(0.65);
+    }
+
+    .level-heading {
+        padding-top: 45px;
+    }
+
+    .back-button {
+        font-size: 11px;
+        padding: 9px 12px;
+    }
+
+    .intro-back {
+        top: 15px;
+        left: 15px;
+    }
+
+    .intro-card {
+        padding: 24px 18px;
+    }
+
+    .modal-card {
+        padding: 28px 22px;
+    }
+}
+
+@media (max-height: 650px) and (min-width: 901px) {
+    .level-selection {
+        padding-top: 15px;
+    }
+
+    .level-heading {
+        margin-bottom: 15px;
+    }
+
+    .level-art {
+        min-height: 85px;
+    }
+
+    .level-card {
+        padding: 15px;
+    }
+
+    .chef-area {
+        transform: scale(0.78);
+        transform-origin: bottom right;
+    }
 }
