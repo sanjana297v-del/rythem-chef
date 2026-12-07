@@ -1,10 +1,12 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fff4e5">
     <title>Rhythm Chef</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -15,11 +17,10 @@
 
     <!-- =========================================
          PHASE 01 — KITCHEN ENVIRONMENT
-         Existing kitchen, chef and background
-         Add future Phase 01 HTML below this comment.
     ========================================== -->
 
     <header class="top-bar">
+
         <div class="game-logo">
             <span class="logo-icon">♬</span>
             <span>RHYTHM CHEF</span>
@@ -29,18 +30,22 @@
             <span id="soundIcon">♪</span>
             <span id="soundLabel">Sound: OFF</span>
         </button>
+
     </header>
+
 
     <main class="kitchen-scene">
 
         <div class="kitchen-window">
             <div class="window-sun"></div>
+
             <div class="window-view">
                 <span>☁</span>
                 <span>☁</span>
                 <span>🌳</span>
             </div>
         </div>
+
 
         <div class="kitchen-shelf">
             <span>🫙</span>
@@ -49,7 +54,9 @@
             <span>🍯</span>
         </div>
 
+
         <div class="kitchen-counter">
+
             <div class="counter-items">
                 <span>🥕</span>
                 <span>🍅</span>
@@ -57,26 +64,38 @@
                 <span>🍋</span>
                 <span>🥣</span>
             </div>
+
         </div>
 
+
         <div class="stove-area">
+
             <div class="stove">
+
                 <div class="stove-top">
                     <span></span>
                     <span></span>
                 </div>
+
                 <div class="stove-body"></div>
+
             </div>
 
+
             <div class="cooking-pot">
+
                 <div class="pot-steam steam-one"></div>
                 <div class="pot-steam steam-two"></div>
                 <div class="pot-steam steam-three"></div>
+
                 <div class="pot-lid"></div>
                 <div class="pot-body"></div>
                 <div class="pot-handle"></div>
+
             </div>
+
         </div>
+
 
         <div class="chef-area">
 
@@ -88,32 +107,46 @@
                     <span></span>
                 </div>
 
+
                 <div class="chef-head">
+
                     <div class="chef-hair"></div>
+
                     <div class="chef-face">
+
                         <div class="chef-eyes">
                             <span></span>
                             <span></span>
                         </div>
+
                         <div class="chef-blush">
                             <span></span>
                             <span></span>
                         </div>
+
                         <div class="chef-smile"></div>
+
                     </div>
+
                 </div>
+
 
                 <div class="chef-neck"></div>
 
+
                 <div class="chef-body">
+
                     <div class="chef-coat">
                         <div class="coat-button"></div>
                         <div class="coat-button"></div>
                         <div class="coat-button"></div>
                     </div>
+
                     <div class="chef-arm arm-left"></div>
                     <div class="chef-arm arm-right"></div>
+
                 </div>
+
 
                 <div class="chef-legs">
                     <span></span>
@@ -122,7 +155,9 @@
 
             </div>
 
+
             <div class="chef-shadow"></div>
+
 
             <div class="chef-speech">
                 <p id="chefMessage">
@@ -132,25 +167,29 @@
 
         </div>
 
+
         <div class="kitchen-floor"></div>
 
     </main>
 
 
     <!-- =========================================
-         PHASE 02 — MAIN MENU AND SETTINGS
-         Main menu, sound settings and instructions.
-         Add future Phase 02 HTML below this comment.
+         PHASE 02 — MAIN MENU
     ========================================== -->
 
     <section id="mainMenu" class="screen main-menu">
 
         <div class="menu-content">
+
             <p class="eyebrow">A LITTLE MUSIC, A LITTLE MAGIC</p>
 
-            <h1>Rhythm<br><span>Chef</span></h1>
+            <h1>
+                Rhythm<br>
+                <span>Chef</span>
+            </h1>
 
             <p class="menu-subtitle">Cook to the Beat!</p>
+
 
             <div class="menu-buttons">
 
@@ -168,25 +207,34 @@
 
             </div>
 
+
             <div class="menu-decoration">
                 <span>✦</span>
                 <span>🍓</span>
                 <span>♪</span>
                 <span>🍰</span>
             </div>
+
         </div>
 
-        <!-- SETTINGS -->
+
+        <!-- SETTINGS PANEL -->
+
         <div id="settingsPanel" class="modal-panel hidden">
 
             <div class="modal-card">
 
-                <button class="modal-close" data-close type="button">×</button>
+                <button class="modal-close" data-close type="button">
+                    ×
+                </button>
 
                 <p class="eyebrow">YOUR EXPERIENCE</p>
+
                 <h2>Settings</h2>
 
+
                 <div class="setting-row">
+
                     <div>
                         <strong>Game Sound</strong>
                         <p>Music and sound effects</p>
@@ -195,63 +243,83 @@
                     <button id="settingsSoundButton" class="toggle-button" type="button">
                         Sound: OFF
                     </button>
+
                 </div>
+
 
                 <p class="settings-note">
                     You can change the sound whenever you like.
                 </p>
 
             </div>
+
         </div>
 
-        <!-- HOW TO PLAY -->
+
+        <!-- HOW TO PLAY PANEL -->
+
         <div id="instructionsPanel" class="modal-panel hidden">
 
             <div class="modal-card instructions-card">
 
-                <button class="modal-close" data-close type="button">×</button>
+                <button class="modal-close" data-close type="button">
+                    ×
+                </button>
 
                 <p class="eyebrow">A QUICK LITTLE GUIDE</p>
+
                 <h2>How to Play</h2>
 
+
                 <div class="instruction-item">
+
                     <span>🎵</span>
+
                     <div>
                         <strong>Follow the Rhythm</strong>
                         <p>Listen carefully to the musical cues.</p>
                     </div>
+
                 </div>
 
+
                 <div class="instruction-item">
+
                     <span>🥕</span>
+
                     <div>
                         <strong>Prepare Ingredients</strong>
                         <p>Get ready to work with different ingredients.</p>
                     </div>
+
                 </div>
 
+
                 <div class="instruction-item">
+
                     <span>🍳</span>
+
                     <div>
                         <strong>Cook to the Beat</strong>
                         <p>Keep your actions in time with the music.</p>
                     </div>
+
                 </div>
+
 
                 <p class="settings-note">
                     Your cooking adventure begins with Level 01!
                 </p>
 
             </div>
+
         </div>
 
     </section>
 
 
     <!-- =========================================
-         PHASE 03 — LEVEL SELECTION AND INTRODUCTION
-         Three level cards and level introduction.
-         Add future Phase 03 HTML below this comment.
+         PHASE 03 — LEVEL SELECTION
     ========================================== -->
 
     <section id="levelSelection" class="screen level-selection hidden">
@@ -263,12 +331,18 @@
             </button>
 
             <p class="eyebrow">YOUR CULINARY JOURNEY</p>
+
             <h2>Choose Your Recipe</h2>
+
             <p>Three recipes. Three challenges. One little chef.</p>
 
         </div>
 
+
         <div class="level-cards">
+
+
+            <!-- LEVEL 01 -->
 
             <article class="level-card level-one">
 
@@ -279,19 +353,25 @@
                 </div>
 
                 <p class="level-number">LEVEL 01</p>
+
                 <h3>The First Recipe</h3>
 
                 <p class="level-description">
                     A welcoming introduction to rhythm cooking.
                 </p>
 
-                <span class="difficulty beginner">★ Beginner</span>
+                <span class="difficulty beginner">
+                    ★ Beginner
+                </span>
 
                 <button class="level-play" data-level="1" type="button">
                     Play Level →
                 </button>
 
             </article>
+
+
+            <!-- LEVEL 02 -->
 
             <article class="level-card level-two">
 
@@ -302,19 +382,25 @@
                 </div>
 
                 <p class="level-number">LEVEL 02</p>
+
                 <h3>The Busy Kitchen</h3>
 
                 <p class="level-description">
                     Faster musical cues and a busier kitchen.
                 </p>
 
-                <span class="difficulty intermediate">★★ Intermediate</span>
+                <span class="difficulty intermediate">
+                    ★★ Intermediate
+                </span>
 
                 <button class="level-play" data-level="2" type="button">
                     Play Level →
                 </button>
 
             </article>
+
+
+            <!-- LEVEL 03 -->
 
             <article class="level-card level-three">
 
@@ -325,13 +411,16 @@
                 </div>
 
                 <p class="level-number">LEVEL 03</p>
+
                 <h3>The Master Chef Challenge</h3>
 
                 <p class="level-description">
                     Complex rhythm patterns for the final challenge.
                 </p>
 
-                <span class="difficulty advanced">★★★ Advanced</span>
+                <span class="difficulty advanced">
+                    ★★★ Advanced
+                </span>
 
                 <button class="level-play" data-level="3" type="button">
                     Play Level →
@@ -340,6 +429,7 @@
             </article>
 
         </div>
+
 
         <div class="level-decoration" aria-hidden="true">
             <span>✦</span>
@@ -351,11 +441,16 @@
     </section>
 
 
+    <!-- =========================================
+         PHASE 03 — LEVEL INTRODUCTION
+    ========================================== -->
+
     <section id="levelIntroduction" class="screen level-introduction hidden">
 
         <button id="backToLevels" class="back-button intro-back" type="button">
             ← All Levels
         </button>
+
 
         <div class="intro-card">
 
@@ -365,9 +460,13 @@
                 🍓 🥞 🍯
             </div>
 
-            <p id="introNumber" class="level-number">LEVEL 01</p>
+            <p id="introNumber" class="level-number">
+                LEVEL 01
+            </p>
 
-            <h2 id="introTitle">The First Recipe</h2>
+            <h2 id="introTitle">
+                The First Recipe
+            </h2>
 
             <p id="introDescription">
                 A welcoming introduction to rhythm cooking.
@@ -388,13 +487,13 @@
 
 
     <!-- =========================================
-         PHASE 04 — LEVEL 01 GAMEPLAY STRUCTURE
-         Recipe introduction, chop, mix and flip.
-         This is the existing gameplay HTML.
-         Add future Phase 04 HTML below this comment.
+         PHASE 04 — LEVEL 01 GAMEPLAY
     ========================================== -->
 
     <section id="levelOneGame" class="screen level-one-game hidden">
+
+
+        <!-- GAMEPLAY HEADER -->
 
         <header class="gameplay-header">
 
@@ -402,24 +501,36 @@
                 ← Exit
             </button>
 
+
             <div class="gameplay-title">
+
                 <span>LEVEL 01</span>
+
                 <h2>The First Recipe</h2>
+
             </div>
 
+
             <div class="score-display">
+
                 <span>SCORE</span>
+
                 <strong id="scoreValue">0000</strong>
+
             </div>
 
         </header>
 
+
         <!-- RECIPE INTRODUCTION -->
+
         <div id="recipeIntroduction" class="gameplay-view">
 
             <div class="recipe-card">
 
-                <div class="recipe-art">🥞</div>
+                <div class="recipe-art">
+                    🥞
+                </div>
 
                 <p class="eyebrow">TODAY'S SPECIAL</p>
 
@@ -428,6 +539,7 @@
                 <p class="recipe-description">
                     A little sweetness, a little rhythm and a perfect pancake!
                 </p>
+
 
                 <div class="ingredient-list">
 
@@ -453,9 +565,11 @@
 
                 </div>
 
+
                 <p id="recipeChefMessage">
                     "Ready, chef? Let's make something delicious!"
                 </p>
+
 
                 <button id="startCookingButton" class="cook-button" type="button">
                     START COOKING →
@@ -467,7 +581,11 @@
 
 
         <!-- RHYTHM GAMEPLAY -->
+
         <div id="rhythmGameplay" class="gameplay-view hidden">
+
+
+            <!-- GAME STATS -->
 
             <div class="game-stats">
 
@@ -476,12 +594,17 @@
                     <strong id="comboValue">0</strong>
                 </div>
 
+
                 <div class="progress-area">
+
                     <span>RECIPE PROGRESS</span>
+
                     <div class="progress-track">
                         <div id="recipeProgress" class="progress-fill"></div>
                     </div>
+
                 </div>
+
 
                 <div>
                     <span>PERFECTS</span>
@@ -490,33 +613,56 @@
 
             </div>
 
+
+            <!-- CHALLENGE CARD -->
+
             <div class="challenge-card">
 
                 <div class="challenge-heading">
-                    <span id="actionNumber">ACTION 01 / 03</span>
-                    <h2 id="actionTitle">CHOP THE INGREDIENTS</h2>
+
+                    <span id="actionNumber">
+                        ACTION 01 / 03
+                    </span>
+
+                    <h2 id="actionTitle">
+                        CHOP THE INGREDIENTS
+                    </h2>
+
                     <p id="actionDescription">
                         Press SPACE when the moving marker reaches the golden zone.
                     </p>
+
                 </div>
 
+
                 <!-- CHOP STAGE -->
+
                 <div id="chopStage" class="action-stage">
 
                     <div class="chop-illustration">
+
                         <div class="chopping-board">🪵</div>
+
                         <div class="chop-ingredient">🥕</div>
+
                         <div class="chop-knife">🔪</div>
+
                     </div>
 
+
                     <div class="rhythm-track" id="chopTrack">
+
                         <div class="target-zone"></div>
+
                         <div id="chopMarker" class="rhythm-marker"></div>
+
                     </div>
+
 
                     <p class="rhythm-instruction">
                         PRESS SPACE OR TAP CHOP!
                     </p>
+
 
                     <button id="chopButton" class="action-button" type="button">
                         CHOP!
@@ -524,26 +670,43 @@
 
                 </div>
 
+
                 <!-- MIX STAGE -->
+
                 <div id="mixStage" class="action-stage hidden">
 
                     <div class="mix-illustration">
-                        <div class="mix-bowl" id="mixBowl">🥣</div>
-                        <div class="mix-spoon">🥄</div>
+
+                        <div class="mix-bowl" id="mixBowl">
+                            🥣
+                        </div>
+
+                        <div class="mix-spoon">
+                            🥄
+                        </div>
+
                     </div>
 
-                    <p class="sequence-label">FOLLOW THIS SEQUENCE</p>
+
+                    <p class="sequence-label">
+                        FOLLOW THIS SEQUENCE
+                    </p>
+
 
                     <div id="mixSequence" class="mix-sequence">
+
                         <span>←</span>
                         <span>→</span>
                         <span>↑</span>
                         <span>↓</span>
+
                     </div>
+
 
                     <p id="mixInstruction">
                         Press the arrows in the correct order.
                     </p>
+
 
                     <div id="mixFeedback" class="mix-feedback">
                         Waiting for your first move...
@@ -551,24 +714,39 @@
 
                 </div>
 
+
                 <!-- FLIP STAGE -->
+
                 <div id="flipStage" class="action-stage hidden">
 
                     <div class="flip-illustration">
+
                         <div class="pan-art">🍳</div>
-                        <div id="pancakeArt" class="pancake-art">🥞</div>
+
+                        <div id="pancakeArt" class="pancake-art">
+                            🥞
+                        </div>
+
                     </div>
 
+
                     <div class="flip-meter">
+
                         <div class="flip-meter-track">
+
                             <div class="flip-perfect-zone"></div>
+
                             <div id="flipMarker" class="flip-marker"></div>
+
                         </div>
+
                     </div>
+
 
                     <p>
                         Time your flip when the marker reaches the golden zone!
                     </p>
+
 
                     <button id="flipButton" class="action-button" type="button">
                         FLIP PANCAKE!
@@ -576,11 +754,13 @@
 
                 </div>
 
+
                 <div id="actionFeedback" class="action-feedback">
                     Let's cook!
                 </div>
 
             </div>
+
 
             <div class="gameplay-tip">
                 <span>💡</span>
@@ -590,29 +770,49 @@
         </div>
 
 
-        <!-- LEVEL COMPLETION -->
+        <!-- =====================================
+             PHASE 05 — LEVEL COMPLETION
+        ====================================== -->
+
         <div id="levelCompleteScreen" class="gameplay-view completion-view hidden">
 
             <div class="completion-card">
 
-                <div class="completion-confetti">✨ 🎉 ✨</div>
+                <div class="completion-confetti">
+                    ✨ 🎉 ✨
+                </div>
 
-                <div class="completed-recipe">🥞</div>
 
-                <p class="eyebrow">YOUR KITCHEN MASTERPIECE</p>
+                <div class="completed-recipe">
+                    🥞
+                </div>
+
+
+                <p class="eyebrow">
+                    YOUR KITCHEN MASTERPIECE
+                </p>
+
 
                 <h1>Level Completed!</h1>
 
-                <p class="completed-name">Mini Pancake Delight</p>
+                <p class="completed-name">
+                    Mini Pancake Delight
+                </p>
+
 
                 <div id="starRating" class="star-rating">
                     ☆ ☆ ☆
                 </div>
 
+
                 <div class="final-score">
+
                     <span>FINAL SCORE</span>
+
                     <strong id="finalScore">0000</strong>
+
                 </div>
+
 
                 <div class="completion-stats">
 
@@ -628,9 +828,13 @@
 
                 </div>
 
+
                 <p id="completionMessage">
                     Your first recipe is ready!
                 </p>
+
+
+                <!-- COMPLETION BUTTONS -->
 
                 <div class="completion-buttons">
 
@@ -642,6 +846,93 @@
                         BACK TO LEVELS
                     </button>
 
+                    <button id="phase06NextLevelButton" class="cook-button" type="button">
+                        NEXT LEVEL →
+                    </button>
+
+                    <button id="phase06MainMenuButton" class="back-button" type="button">
+                        MAIN MENU
+                    </button>
+
+                </div>
+
+
+                <!-- =================================
+                     PHASE 06 — KITCHEN REWARDS
+                ================================== -->
+
+                <div id="phase06Rewards" class="phase06-rewards">
+
+                    <h2>🏆 Kitchen Rewards</h2>
+
+
+                    <div class="phase06-achievements">
+
+
+                        <div class="achievement-card" id="recipeAchievement">
+
+                            <span>🍳</span>
+
+                            <strong>Recipe Completed</strong>
+
+                            <small>Complete your recipe</small>
+
+                            <b class="achievement-status">
+                                LOCKED
+                            </b>
+
+                        </div>
+
+
+                        <div class="achievement-card" id="perfectAchievement">
+
+                            <span>✨</span>
+
+                            <strong>Perfect Chef</strong>
+
+                            <small>Earn at least 8 perfect actions</small>
+
+                            <b class="achievement-status">
+                                LOCKED
+                            </b>
+
+                        </div>
+
+
+                        <div class="achievement-card" id="comboAchievement">
+
+                            <span>🔥</span>
+
+                            <strong>Combo Master</strong>
+
+                            <small>Reach a combo of 5</small>
+
+                            <b class="achievement-status">
+                                LOCKED
+                            </b>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="phase06-personal-stats">
+
+                        <div>
+                            <span>PERSONAL BEST</span>
+                            <strong id="phase06PersonalBest">0</strong>
+                        </div>
+
+                        <div>
+                            <span>TOTAL STARS</span>
+                            <strong id="phase06TotalStars">0 / 9</strong>
+                        </div>
+
+                    </div>
+
+
+                    <p id="phase06UnlockMessage" class="unlock-message"></p>
+
                 </div>
 
             </div>
@@ -652,36 +943,209 @@
 
 
     <!-- =========================================
-         PHASE 05 — GAMEPLAY ENHANCEMENTS
-         RESERVED FOR FUTURE ADDITIONS.
-         
-         Add Phase 05 HTML elements HERE.
-         Do not create another HTML document.
-         Do not duplicate Phase 04 gameplay elements.
-         Do not add another <html>, <head> or <body>.
+         PHASE 06 — LEVEL 02 INTRODUCTION
     ========================================== -->
+
+    <section id="levelTwoIntroduction" class="screen level-two-introduction hidden">
+
+        <div class="level-two-card">
+
+
+            <button id="phase06BackToLevels" class="game-back-button" type="button">
+                ← BACK TO LEVELS
+            </button>
+
+
+            <div class="level-two-art">
+                🧇
+            </div>
+
+
+            <p class="eyebrow">
+                LEVEL 02 • NEW CHALLENGE
+            </p>
+
+
+            <h1>The Sweet Kitchen Challenge</h1>
+
+            <h2>Chocolate Waffle Delight</h2>
+
+
+            <p class="level-two-description">
+                Prepare for a sweeter challenge! Get ready to create a delicious
+                chocolate waffle masterpiece.
+            </p>
+
+
+            <!-- LEVEL 02 INGREDIENTS -->
+
+            <div class="level-two-ingredients">
+
+                <div>
+                    <span>🥚</span>
+                    <p>Eggs</p>
+                </div>
+
+                <div>
+                    <span>🥛</span>
+                    <p>Milk</p>
+                </div>
+
+                <div>
+                    <span>🌾</span>
+                    <p>Flour</p>
+                </div>
+
+                <div>
+                    <span>🍫</span>
+                    <p>Chocolate</p>
+                </div>
+
+                <div>
+                    <span>🧈</span>
+                    <p>Butter</p>
+                </div>
+
+            </div>
+
+
+            <!-- LEVEL 02 DETAILS -->
+
+            <div class="level-two-details">
+
+                <div>
+                    <span>DIFFICULTY</span>
+                    <strong>INTERMEDIATE</strong>
+                </div>
+
+                <div>
+                    <span>CHALLENGE</span>
+                    <strong>3 COOKING STAGES</strong>
+                </div>
+
+            </div>
+
+
+            <!-- COMING SOON -->
+
+            <div class="coming-soon-panel">
+
+                <span>🔒</span>
+
+                <strong>Gameplay coming in the next phase</strong>
+
+                <p>
+                    This recipe is not playable yet. Your progress is saved.
+                </p>
+
+            </div>
+
+
+            <button id="levelTwoStartButton" class="cook-button" type="button" disabled>
+                COMING SOON
+            </button>
+
+
+        </div>
+
+    </section>
 
 
     <!-- =========================================
          SHARED FOOTER
-         Keep shared footer elements here.
     ========================================== -->
 
     <footer class="game-footer">
+
         <span>Made with ♡ and a little rhythm</span>
+
         <span>RHYTHM CHEF</span>
+
     </footer>
 
 </div>
 
+<!-- PHASE 07: LEVEL 02 - CHOCOLATE WAFFLE DELIGHT -->
+<section id="levelTwoGame" class="l2-screen hidden">
+
+  <header class="l2-header">
+    <button id="l2BackButton" class="l2-small-button">← Levels</button>
+    <div class="l2-brand">🍫 RHYTHM CHEF</div>
+    <div class="l2-score-panel">
+      <span>⭐ <b id="l2Score">0</b></span>
+      <span>🔥 <b id="l2Combo">0</b></span>
+    </div>
+  </header>
+
+  <div class="l2-main">
+    <div class="l2-heading">
+      <span class="l2-eyebrow">LEVEL 02 · MEDIUM</span>
+      <h1>Chocolate Waffle Delight</h1>
+      <p>Four delicious stages. One perfect dessert!</p>
+    </div>
+
+    <div class="l2-progress">
+      <div class="l2-progress-track">
+        <div id="l2ProgressBar"></div>
+      </div>
+      <span id="l2StageLabel">Stage 1 of 4</span>
+    </div>
+
+    <div class="l2-stage-card">
+      <div class="l2-stage-info">
+        <span id="l2StageNumber">STAGE 01</span>
+        <h2 id="l2StageTitle">Ingredient Preparation</h2>
+        <p id="l2Instructions">Select the ingredients in the correct order.</p>
+      </div>
+
+      <div id="l2Visual" class="l2-visual">
+        <div class="l2-bowl">🥣</div>
+        <div class="l2-visual-caption">Let's prepare something delicious!</div>
+      </div>
+
+      <div id="l2Interaction" class="l2-interaction"></div>
+      <div id="l2Feedback" class="l2-feedback" aria-live="polite"></div>
+
+      <div class="l2-stage-footer">
+        <span>Perfect: <b id="l2Perfect">0</b></span>
+        <span>Good: <b id="l2Good">0</b></span>
+        <span>Missed: <b id="l2Missed">0</b></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEVEL 02 COMPLETION -->
+<section id="l2Completion" class="l2-screen hidden">
+  <div class="l2-completion-card">
+    <div class="l2-finished-art">🧇🍫</div>
+    <span class="l2-eyebrow">LEVEL 02 COMPLETED</span>
+    <h1>Chocolate Waffle Delight!</h1>
+    <p id="l2ChefMessage">Wonderful cooking, Chef!</p>
+
+    <div id="l2FinalStars" class="l2-final-stars">⭐⭐⭐</div>
+
+    <div class="l2-final-stats">
+      <div><span>Final score</span><b id="l2FinalScore">0</b></div>
+      <div><span>Perfect actions</span><b id="l2FinalPerfect">0</b></div>
+      <div><span>Best combo</span><b id="l2FinalCombo">0</b></div>
+    </div>
+
+    <div class="l2-reward">🏆 Chocolate Master Achievement</div>
+
+    <button id="l2ReplayButton" class="l2-primary-button">↻ Replay Level 02</button>
+    <button id="l2NextButton" class="l2-secondary-button">Next Level →</button>
+    <button id="l2CompletionLevels" class="l2-text-button">Back to Levels</button>
+  </div>
+</section>
+
+
 <!-- =========================================
-     SHARED JAVASCRIPT CONNECTION
+     JAVASCRIPT CONNECTION
      Keep this script reference only once.
-     All future phases use the existing game.js.
 ========================================== -->
 
 <script src="game.js"></script>
 
 </body>
 </html>
-

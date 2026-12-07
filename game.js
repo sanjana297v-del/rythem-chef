@@ -1301,3 +1301,854 @@ initializeGame();
     );
 
 })();
+
+/* =========================================
+   PHASE 06 — LEVEL PROGRESSION & REWARDS
+   Add-on for existing RHYTHM CHEF
+========================================= */
+
+(() => {
+    "use strict";
+
+    const PHASE06_KEY = "rhythmChef_phase06_progress_v1";
+
+    const $ = id => document.getElementById(id);
+
+    const levelTwoScreen = $("levelTwoIntroduction");
+    const levelSelection = $("levelSelection");
+    const completionScreen = $("levelCompleteScreen");
+
+    if (!levelTwoScreen || !levelSelection || !completionScreen) {
+        console.warn("Phase 06: Required existing game screens were not found.");
+        return;
+    }
+
+    // Prevent this add-on from being installed twice.
+    if (window.rhythmChefPhase06Installed) return;
+    window.rhythmChefPhase06Installed = true;
+
+    const defaultProgress = {
+        completedLevels: [],
+        unlockedLevels: [1],
+        highScores: {},
+        starsByLevel: {},
+        achievements: {
+            recipeCompleted: false,
+            perfectChef: false,
+            comboMaster: false
+        }
+    };
+
+    function loadProgress() {
+        try {
+            const saved = localStorage.getItem(PHASE06_KEY);
+
+            if (!saved) return structuredClone(defaultProgress);
+
+            const parsed = JSON.parse(saved);
+
+            return {
+                ...defaultProgress,
+                ...parsed,
+                completedLevels: Array.isArray(parsed.completedLevels)
+                    ? parsed.completedLevels : [],
+                unlockedLevels: Array.isArray(parsed.unlockedLevels)
+                    ? parsed.unlockedLevels : [1],
+                highScores: parsed.highScores || {},
+                starsByLevel: parsed.starsByLevel || {},
+                achievements: {
+                    ...defaultProgress.achievements,
+                    ...(parsed.achievements || {})
+                }
+            };
+        } catch (error) {
+            console.warn("Phase 06: Saved progress could not be read.", error);
+            return structuredClone(defaultProgress);
+        }
+    }
+
+    let progress = loadProgress();
+    // PHASE 07 CONNECTION — RECORD LEVEL 02 COMPLETION
+window.rhythmChefRecordLevelTwo = function (score, stars, perfects, combo) {
+    progress.highScores[2] = Math.max(
+        Number(progress.highScores[2] || 0),
+        Number(score || 0)
+    );
+
+    progress.starsByLevel[2] = Math.max(
+        Number(progress.starsByLevel[2] || 0),
+        Number(stars || 0)
+    );
+
+    if (!progress.completedLevels.includes(2)) {
+        progress.completedLevels.push(2);
+    }
+
+    if (!progress.unlockedLevels.includes(3)) {
+        progress.unlockedLevels.push(3);
+    }
+
+    if (perfects >= 12) {
+        progress.achievements.perfectChef = true;
+    }
+
+    if (combo >= 8) {
+        progress.achievements.comboMaster = true;
+    }
+
+    saveProgress();
+    updateLevelButtons();
+    updateRewardCards();
+
+    console.log("Level 02 completed. Level 03 unlocked!");
+};
+
+    function saveProgress() {
+        try {
+            localStorage.setItem(PHASE06_KEY, JSON.stringify(progress));
+        } catch (error) {
+            console.warn("Phase 06: Progress could not be saved.", error);
+        }
+    }
+
+    function showScreen(target) {
+        document.querySelectorAll(".screen").forEach(screen => {
+            screen.classList.add("hidden");
+        });
+
+        target.classList.remove("hidden");
+    }
+
+    function getTotalStars() {
+        return Object.values(progress.starsByLevel)
+            .reduce((total, stars) => total + Number(stars || 0), 0);
+    }
+
+    function isUnlocked(level) {
+        return progress.unlockedLevels.includes(level);
+    }
+
+    function updateLevelButtons() {
+        document.querySelectorAll(".level-play[data-level]").forEach(button => {
+            const level = Number(button.dataset.level);
+            const unlocked = isUnlocked(level);
+
+            button.classList.toggle("phase06-locked", !unlocked);
+            button.classList.toggle("phase06-unlocked", unlocked);
+
+            button.disabled = !unlocked;
+
+            button.setAttribute(
+                "aria-label",
+                `Level ${level}${unlocked ? ", unlocked" : ", locked"}`
+            );
+
+            button.title = unlocked
+                ? `Level ${level} unlocked`
+                : `Complete the previous level to unlock Level ${level}`;
+        });
+    }
+
+    function updateRewardCards() {
+        const achievements = [
+            ["recipeAchievement", "recipeCompleted"],
+            ["perfectAchievement", "perfectChef"],
+            ["comboAchievement", "comboMaster"]
+        ];
+
+        achievements.forEach(([elementId, key]) => {
+            const card = $(elementId);
+            if (!card) return;
+
+            const unlocked = Boolean(progress.achievements[key]);
+
+            card.classList.toggle("unlocked", unlocked);
+
+            const status = card.querySelector(".achievement-status");
+            if (status) {
+                status.textContent = unlocked ? "✓ UNLOCKED" : "LOCKED";
+            }
+        });
+
+        const bestScore = Math.max(
+            0,
+            ...Object.values(progress.highScores).map(Number)
+        );
+
+        if ($("phase06PersonalBest")) {
+            $("phase06PersonalBest").textContent = bestScore;
+        }
+
+        if ($("phase06TotalStars")) {
+            $("phase06TotalStars").textContent = `${getTotalStars()} / 9`;
+        }
+    }
+
+    function getStars(score) {
+        if (score >= 1400) return 3;
+        if (score >= 800) return 2;
+        return 1;
+    }
+
+    let completionRecorded = false;
+
+    function recordLevelOneCompletion() {
+        if (completionRecorded) return;
+
+        // Only record a completed result screen.
+        if (completionScreen.classList.contains("hidden")) return;
+
+        const score = Number($("finalScore")?.textContent || 0);
+        const perfects = Number($("finalPerfects")?.textContent || 0);
+        const combo = Number($("finalCombo")?.textContent || 0);
+
+        const starsText = $("starRating")?.textContent || "";
+        const stars = Math.max(
+            1,
+            Math.min(3, (starsText.match(/★/g) || []).length || getStars(score))
+        );
+
+        completionRecorded = true;
+
+        const previousBest = Number(progress.highScores[1] || 0);
+        progress.highScores[1] = Math.max(previousBest, score);
+
+        const previousStars = Number(progress.starsByLevel[1] || 0);
+        progress.starsByLevel[1] = Math.max(previousStars, stars);
+
+        if (!progress.completedLevels.includes(1)) {
+            progress.completedLevels.push(1);
+        }
+
+        // Level 02 unlocks after completing Level 01.
+        if (!progress.unlockedLevels.includes(2)) {
+            progress.unlockedLevels.push(2);
+        }
+
+        // Level 03 stays locked until Level 02 is completed.
+        progress.unlockedLevels = progress.unlockedLevels.filter(
+            level => level !== 3
+        );
+
+        progress.achievements.recipeCompleted = true;
+
+        if (perfects >= 8) {
+            progress.achievements.perfectChef = true;
+        }
+
+        if (combo >= 5) {
+            progress.achievements.comboMaster = true;
+        }
+
+        saveProgress();
+        updateLevelButtons();
+        updateRewardCards();
+
+        if ($("phase06UnlockMessage")) {
+            $("phase06UnlockMessage").textContent =
+                "🎉 Level 02 unlocked! The Sweet Kitchen Challenge awaits!";
+        }
+
+        const nextButton = $("phase06NextLevelButton");
+        if (nextButton) nextButton.disabled = !isUnlocked(2);
+    }
+
+    // Observe the existing completion screen; do not replace Phase 05 functions.
+    const completionObserver = new MutationObserver(() => {
+        if (!completionScreen.classList.contains("hidden")) {
+            recordLevelOneCompletion();
+        }
+    });
+
+    completionObserver.observe(completionScreen, {
+        attributes: true,
+        attributeFilter: ["class"]
+    });
+
+    // Level 02 and Level 03 navigation.
+    // Level 01 remains under the existing Phase 05 navigation.
+    document.addEventListener("click", event => {
+        const button = event.target.closest(".level-play[data-level]");
+        if (!button) return;
+
+        const level = Number(button.dataset.level);
+
+        if (level === 1) return;
+
+        event.preventDefault();
+        event.stopImmediatePropagation();
+
+        if (!isUnlocked(level)) {
+            updateLevelButtons();
+            return;
+        }
+
+        if (level === 2) {
+            showScreen(levelTwoScreen);
+        }
+    }, true);
+
+    $("phase06BackToLevels")?.addEventListener("click", () => {
+        showScreen(levelSelection);
+    });
+
+    $("phase06NextLevelButton")?.addEventListener("click", () => {
+        if (!isUnlocked(2)) return;
+        showScreen(levelTwoScreen);
+    });
+
+    $("phase06MainMenuButton")?.addEventListener("click", () => {
+        const mainMenu = $("mainMenu");
+
+        if (mainMenu) {
+            showScreen(mainMenu);
+        }
+    });
+
+    // Replaying Level 01 allows the next completion to be recorded.
+    $("replayLevelButton")?.addEventListener("click", () => {
+        completionRecorded = false;
+    });
+
+    // Initialise saved progress when the game loads.
+    updateLevelButtons();
+    updateRewardCards();
+
+})();
+
+/* ==========================================
+   PHASE 07 — LEVEL 02 GAMEPLAY
+   Chocolate Waffle Delight
+========================================== */
+
+(() => {
+  "use strict";
+
+  const root = document.getElementById("levelTwoGame");
+  if (!root || root.dataset.initialized === "true") return;
+  root.dataset.initialized = "true";
+
+  const $ = id => document.getElementById(id);
+
+  const ui = {
+    screen: root,
+    completion: $("l2Completion"),
+    score: $("l2Score"),
+    combo: $("l2Combo"),
+    perfect: $("l2Perfect"),
+    good: $("l2Good"),
+    missed: $("l2Missed"),
+    progress: $("l2ProgressBar"),
+    stageLabel: $("l2StageLabel"),
+    stageNumber: $("l2StageNumber"),
+    title: $("l2StageTitle"),
+    instructions: $("l2Instructions"),
+    visual: $("l2Visual"),
+    interaction: $("l2Interaction"),
+    feedback: $("l2Feedback")
+  };
+
+  const ingredients = [
+    { name: "Flour", emoji: "🌾" },
+    { name: "Milk", emoji: "🥛" },
+    { name: "Eggs", emoji: "🥚" },
+    { name: "Cocoa Powder", emoji: "🍫" },
+    { name: "Sugar", emoji: "🍚" },
+    { name: "Butter", emoji: "🧈" }
+  ];
+
+  const toppings = [
+    { name: "Strawberry", emoji: "🍓" },
+    { name: "Banana", emoji: "🍌" },
+    { name: "Sprinkles", emoji: "✨" }
+  ];
+
+  const state = {
+    active: false,
+    stage: 0,
+    score: 0,
+    combo: 0,
+    bestCombo: 0,
+    perfect: 0,
+    good: 0,
+    missed: 0,
+    selectedIngredients: [],
+    sequence: [],
+    sequenceIndex: 0,
+    cooking: 0,
+    cookingInterval: null,
+    heatInterval: null,
+    decorationIndex: 0,
+    keyHandler: null,
+    nextTimer: null
+  };
+
+  const arrowKeys = ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"];
+  const arrowSymbols = {
+    ArrowUp: "↑",
+    ArrowDown: "↓",
+    ArrowLeft: "←",
+    ArrowRight: "→"
+  };
+
+  function updateStats() {
+    ui.score.textContent = state.score;
+    ui.combo.textContent = state.combo;
+    ui.perfect.textContent = state.perfect;
+    ui.good.textContent = state.good;
+    ui.missed.textContent = state.missed;
+  }
+
+  function feedback(message, type = "") {
+    ui.feedback.textContent = message;
+    ui.feedback.className = "l2-feedback " + type;
+  }
+
+  function clearStageTimers() {
+    clearInterval(state.cookingInterval);
+    clearInterval(state.heatInterval);
+    clearTimeout(state.nextTimer);
+    state.cookingInterval = null;
+    state.heatInterval = null;
+    state.nextTimer = null;
+  }
+
+  function removeKeyboard() {
+    if (state.keyHandler) {
+      document.removeEventListener("keydown", state.keyHandler);
+      state.keyHandler = null;
+    }
+  }
+
+  function addPoints(result) {
+    if (result === "perfect") {
+      state.score += 100;
+      state.perfect++;
+      state.combo++;
+      feedback("✨ PERFECT! +100", "perfect");
+    } else if (result === "good") {
+      state.score += 60;
+      state.good++;
+      state.combo++;
+      feedback("👏 GOOD! +60", "good");
+    } else {
+      state.missed++;
+      state.combo = 0;
+      feedback("Not quite! Try the next one.", "miss");
+    }
+
+    state.bestCombo = Math.max(state.bestCombo, state.combo);
+    updateStats();
+  }
+
+  function renderProgress() {
+    ui.progress.style.width = ((state.stage + 1) / 4 * 100) + "%";
+    ui.stageLabel.textContent = "Stage " + (state.stage + 1) + " of 4";
+  }
+
+  function showStage(number) {
+    clearStageTimers();
+    removeKeyboard();
+
+    state.stage = number;
+    renderProgress();
+
+    const stages = [
+      ["STAGE 01", "Ingredient Preparation",
+        "Select the six ingredients in the correct order."],
+      ["STAGE 02", "Mix the Chocolate Batter",
+        "Follow the directional rhythm sequence."],
+      ["STAGE 03", "Waffle Maker Challenge",
+        "Pour the batter, then stop cooking at the right moment."],
+      ["STAGE 04", "Chocolate Decoration",
+        "Complete the chocolate drizzle and topping sequence."]
+    ];
+
+    ui.stageNumber.textContent = stages[number][0];
+    ui.title.textContent = stages[number][1];
+    ui.instructions.textContent = stages[number][2];
+    ui.interaction.innerHTML = "";
+    ui.feedback.textContent = "";
+
+    if (number === 0) ingredientStage();
+    if (number === 1) mixingStage();
+    if (number === 2) waffleStage();
+    if (number === 3) decorationStage();
+  }
+
+  function makeButton(label, action, className = "l2-choice") {
+    const button = document.createElement("button");
+    button.className = className;
+    button.type = "button";
+    button.textContent = label;
+    button.addEventListener("click", action);
+    return button;
+  }
+
+  function nextStage() {
+    clearStageTimers();
+    removeKeyboard();
+
+    if (state.stage < 3) {
+      showStage(state.stage + 1);
+    } else {
+      completeLevel();
+    }
+  }
+
+  /* STAGE 01 — INGREDIENT PREPARATION */
+
+  function ingredientStage() {
+    state.selectedIngredients = [];
+    const order = ingredients.map(item => item.name);
+    const shuffled = [...ingredients].sort(() => Math.random() - 0.5);
+    let index = 0;
+
+    ui.visual.innerHTML =
+      '<div class="l2-bowl">🥣</div>' +
+      '<div class="l2-visual-caption">Add each ingredient to your bowl!</div>';
+
+    function draw() {
+      ui.interaction.innerHTML = "";
+
+      if (index >= order.length) {
+        feedback("🎉 All ingredients prepared!");
+        state.nextTimer = setTimeout(nextStage, 1000);
+        return;
+      }
+
+      const required = order[index];
+      ui.instructions.textContent =
+        "Select ingredient " + (index + 1) + " of 6: " + required;
+
+      shuffled.forEach(item => {
+        const button = makeButton(item.emoji + " " + item.name, () => {
+          if (item.name === required) {
+            button.classList.add("correct");
+            button.disabled = true;
+            state.selectedIngredients.push(item.name);
+            addPoints("perfect");
+            index++;
+            ui.visual.querySelector(".l2-bowl").textContent = "🥣✨";
+            draw();
+          } else {
+            button.classList.add("wrong");
+            addPoints("miss");
+          }
+        });
+        ui.interaction.appendChild(button);
+      });
+    }
+
+    draw();
+  }
+
+  /* STAGE 02 — RHYTHM MIXING */
+
+  function mixingStage() {
+    const length = 5;
+    state.sequence = Array.from(
+      { length },
+      () => arrowKeys[Math.floor(Math.random() * arrowKeys.length)]
+    );
+    state.sequenceIndex = 0;
+
+    ui.visual.innerHTML =
+      '<div class="l2-bowl">🍫🥣</div>' +
+      '<div class="l2-visual-caption">Chocolate batter mixing...</div>';
+
+    const sequenceDisplay = document.createElement("div");
+    sequenceDisplay.className = "l2-visual-caption";
+    sequenceDisplay.id = "l2SequenceDisplay";
+    ui.interaction.appendChild(sequenceDisplay);
+
+    function renderSequence() {
+      sequenceDisplay.textContent = state.sequence
+        .map((key, i) => i < state.sequenceIndex
+          ? "✓"
+          : arrowSymbols[key])
+        .join("   ");
+    }
+
+    const controls = document.createElement("div");
+    controls.style.display = "flex";
+    controls.style.flexWrap = "wrap";
+    controls.style.justifyContent = "center";
+    controls.style.gap = "9px";
+
+    arrowKeys.forEach(key => {
+      controls.appendChild(makeButton(
+        arrowSymbols[key],
+        () => handleDirection(key),
+        "l2-direction"
+      ));
+    });
+
+    ui.interaction.appendChild(controls);
+    renderSequence();
+
+    function handleDirection(key) {
+      if (!state.active || state.stage !== 1) return;
+
+      if (key === state.sequence[state.sequenceIndex]) {
+        addPoints("perfect");
+        state.sequenceIndex++;
+        renderSequence();
+
+        if (state.sequenceIndex >= state.sequence.length) {
+          feedback("🍫 Beautiful chocolate batter!");
+          state.nextTimer = setTimeout(nextStage, 1000);
+        }
+      } else {
+        addPoints("miss");
+        feedback("Wrong direction! Try the next arrow.");
+      }
+    }
+
+    state.keyHandler = event => {
+      if (arrowKeys.includes(event.key)) {
+        event.preventDefault();
+        handleDirection(event.key);
+      }
+    };
+
+    document.addEventListener("keydown", state.keyHandler);
+  }
+
+  /* STAGE 03 — WAFFLE MAKER */
+
+  function waffleStage() {
+    state.cooking = 0;
+
+    ui.visual.innerHTML =
+      '<div class="l2-bowl" id="l2WaffleArt">🧇</div>' +
+      '<div class="l2-visual-caption" id="l2CookText">Waffle maker is ready!</div>' +
+      '<div class="l2-meter"><div class="l2-meter-fill" id="l2HeatFill"></div></div>';
+
+    const pourButton = makeButton("🥣 Pour batter", () => {
+      pourButton.disabled = true;
+      ui.visual.querySelector("#l2CookText").textContent =
+        "Batter poured! Cooking...";
+      ui.visual.querySelector("#l2WaffleArt").textContent = "🧇🍫";
+
+      state.heatInterval = setInterval(() => {
+        state.cooking += 2;
+        const fill = $("l2HeatFill");
+        if (fill) fill.style.width = Math.min(state.cooking, 100) + "%";
+
+        if (state.cooking >= 100) {
+          clearInterval(state.heatInterval);
+          ui.visual.querySelector("#l2CookText").textContent =
+            "Ready! Stop the cooking now!";
+          feedback("Tap STOP when the waffle is golden!");
+        }
+      }, 180);
+    });
+
+    ui.interaction.appendChild(pourButton);
+
+    const stopButton = makeButton("⏹ Stop cooking", () => {
+      if (!state.cookingInterval && !state.heatInterval && !pourButton.disabled) {
+        feedback("Pour the batter first!");
+        return;
+      }
+
+      if (!pourButton.disabled) {
+        feedback("Pour the batter first!");
+        return;
+      }
+
+      clearInterval(state.heatInterval);
+      const value = state.cooking;
+
+      if (value >= 65 && value <= 85) {
+        addPoints("perfect");
+        ui.visual.querySelector("#l2CookText").textContent =
+          "🌟 Perfect golden waffle!";
+      } else if (value >= 45 && value <= 100) {
+        addPoints("good");
+        ui.visual.querySelector("#l2CookText").textContent =
+          "A little more or less cooking would be ideal!";
+      } else {
+        addPoints("miss");
+        ui.visual.querySelector("#l2CookText").textContent =
+          "The waffle needs another try!";
+      }
+
+      stopButton.disabled = true;
+      state.nextTimer = setTimeout(nextStage, 1100);
+    });
+
+    ui.interaction.appendChild(stopButton);
+  }
+
+  /* STAGE 04 — DECORATION */
+
+  function decorationStage() {
+    state.decorationIndex = 0;
+
+    const tasks = [
+      { name: "Chocolate Sauce", emoji: "🍫" },
+      { name: "Strawberry", emoji: "🍓" },
+      { name: "Banana", emoji: "🍌" },
+      { name: "Sprinkles", emoji: "✨" }
+    ];
+
+    ui.visual.innerHTML =
+      '<div class="l2-bowl" id="l2DecorArt">🧇</div>' +
+      '<div class="l2-visual-caption">Make your waffle beautiful!</div>';
+
+    function drawDecoration() {
+      ui.interaction.innerHTML = "";
+
+      if (state.decorationIndex >= tasks.length) {
+        feedback("🏆 Your Chocolate Waffle Delight is ready!");
+        state.nextTimer = setTimeout(nextStage, 1100);
+        return;
+      }
+
+      const task = tasks[state.decorationIndex];
+      ui.instructions.textContent = "Choose: " + task.name;
+
+      const button = makeButton(task.emoji + " " + task.name, () => {
+        addPoints("perfect");
+        const art = $("l2DecorArt");
+        art.textContent += task.emoji;
+        art.style.transform = "scale(1.12)";
+        state.decorationIndex++;
+        drawDecoration();
+      });
+
+      ui.interaction.appendChild(button);
+    }
+
+    drawDecoration();
+  }
+
+  /* COMPLETION AND PROGRESSION */
+
+  function completeLevel() {
+    clearStageTimers();
+    removeKeyboard();
+
+    state.active = false;
+    ui.screen.classList.add("hidden");
+    ui.completion.classList.remove("hidden");
+
+    const stars = state.score >= 1400 ? 3 :
+      state.score >= 900 ? 2 : 1;
+
+    $("l2FinalScore").textContent = state.score;
+    $("l2FinalPerfect").textContent = state.perfect;
+    $("l2FinalCombo").textContent = state.bestCombo;
+    $("l2FinalStars").textContent = "⭐".repeat(stars) + "☆".repeat(3 - stars);
+
+    $("l2ChefMessage").textContent =
+      stars === 3 ? "Amazing! You're a Chocolate Master!" :
+      stars === 2 ? "Wonderful work, Chef!" :
+      "You completed your delicious waffle!";
+
+    try {
+    if (typeof window.rhythmChefRecordLevelTwo === "function") {
+        window.rhythmChefRecordLevelTwo(
+            state.score,
+            stars,
+            state.perfect,
+            state.bestCombo
+        );
+    } else {
+        console.error("Phase 06 progression connection not found.");
+    }
+} catch (error) {
+    console.error("Level 02 progress could not be saved:", error);
+}
+  }
+
+  /* NAVIGATION */
+
+  function hideLevelTwo() {
+    clearStageTimers();
+    removeKeyboard();
+    state.active = false;
+    ui.screen.classList.add("hidden");
+    ui.completion.classList.add("hidden");
+  }
+
+  function startLevelTwo() {
+    clearStageTimers();
+    removeKeyboard();
+
+    Object.assign(state, {
+      active: true,
+      stage: 0,
+      score: 0,
+      combo: 0,
+      bestCombo: 0,
+      perfect: 0,
+      good: 0,
+      missed: 0,
+      selectedIngredients: [],
+      sequence: [],
+      sequenceIndex: 0,
+      cooking: 0,
+      decorationIndex: 0
+    });
+
+    ui.completion.classList.add("hidden");
+    ui.screen.classList.remove("hidden");
+    updateStats();
+    showStage(0);
+  }
+
+  $("l2BackButton").addEventListener("click", () => {
+    hideLevelTwo();
+
+    const levels = $("levelSelection");
+    if (levels) levels.classList.remove("hidden");
+  });
+
+  $("l2CompletionLevels").addEventListener("click", () => {
+    hideLevelTwo();
+
+    const levels = $("levelSelection");
+    if (levels) levels.classList.remove("hidden");
+  });
+
+  $("l2ReplayButton").addEventListener("click", startLevelTwo);
+
+  $("l2NextButton").addEventListener("click", () => {
+    hideLevelTwo();
+
+    // Level 03 navigation is handed back to the existing level system.
+    const levelThree = document.querySelector(
+      '.level-play[data-level="3"]'
+    );
+
+    if (levelThree) levelThree.click();
+    else {
+      const levels = $("levelSelection");
+      if (levels) levels.classList.remove("hidden");
+    }
+  });
+
+  // Call this function from the existing Level 02 Start button.
+  window.startRhythmChefLevelTwo = startLevelTwo;
+
+  // A standalone launch helper for testing.
+  window.openRhythmChefLevelTwo = () => {
+    const levels = $("levelSelection");
+    if (levels) levels.classList.add("hidden");
+    startLevelTwo();
+  };
+
+  // Connect the existing Level 02 introduction button if present.
+  const existingStartButton = $("levelTwoStartButton");
+  if (existingStartButton) {
+    existingStartButton.addEventListener("click", () => {
+      const intro = $("levelTwoIntroduction");
+      if (intro) intro.classList.add("hidden");
+      startLevelTwo();
+    });
+  }
+
+})();
