@@ -1,0 +1,536 @@
+/* =========================================
+   RHYTHM CHEF - PHASE 1
+   Main Stylesheet
+========================================= */
+
+/* 1. CSS Variables */
+
+:root {
+    --coral: #FF8C9B;
+    --mint: #42CFC2;
+    --yellow: #FFD45C;
+    --purple: #8064C9;
+
+    --dark: #493C63;
+    --white: #FFFFFF;
+    --background: #FFF0F3;
+
+    --shadow: 0 8px 25px rgba(73, 60, 99, 0.12);
+
+    --radius: 18px;
+}
+
+/* 2. Global Reset */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    padding: 24px 16px;
+
+    font-family:
+        "Trebuchet MS",
+        Arial,
+        sans-serif;
+
+    background:
+        radial-gradient(circle at 10% 15%, #FFE0E5, transparent 30%),
+        radial-gradient(circle at 90% 85%, #DDFBF5, transparent 30%),
+        var(--background);
+
+    color: var(--dark);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow-x: hidden;
+}
+
+/* 3. Main Container */
+
+.game-wrapper {
+    width: 100%;
+    max-width: 1050px;
+
+    padding: 22px;
+
+    background: rgba(255, 255, 255, 0.92);
+
+    border: 3px solid rgba(255, 140, 155, 0.25);
+    border-radius: 28px;
+
+    box-shadow: var(--shadow);
+}
+
+/* 4. Header */
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 15px;
+
+    margin-bottom: 22px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-icon {
+    width: 52px;
+    height: 52px;
+
+    border-radius: 16px;
+
+    background: var(--coral);
+    color: var(--white);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 20px;
+    font-weight: 900;
+
+    box-shadow: 0 5px 12px rgba(255, 140, 155, 0.3);
+}
+
+.brand h1 {
+    font-size: clamp(19px, 3vw, 27px);
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.brand p {
+    margin-top: 4px;
+    font-size: 12px;
+    color: #9587A7;
+}
+
+.level-indicator {
+    background: #F0EAFE;
+
+    padding: 10px 18px;
+
+    border-radius: 14px;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.level-indicator span {
+    font-size: 11px;
+    font-weight: bold;
+    color: var(--purple);
+}
+
+.level-indicator strong {
+    font-size: 23px;
+    color: var(--purple);
+}
+
+/* 5. HUD */
+
+.game-hud {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 14px;
+
+    margin-bottom: 18px;
+}
+
+.hud-card {
+    background: #FFF7E2;
+
+    border: 2px solid #FFE9A7;
+    border-radius: 15px;
+
+    padding: 12px;
+
+    text-align: center;
+}
+
+.hud-card:nth-child(2) {
+    background: #E5FAF7;
+    border-color: #B9EEE7;
+}
+
+.hud-card:nth-child(3) {
+    background: #F1ECFF;
+    border-color: #D8CBFF;
+}
+
+.hud-label {
+    display: block;
+
+    font-size: 10px;
+    font-weight: 800;
+
+    letter-spacing: 1px;
+
+    color: #96869E;
+
+    margin-bottom: 5px;
+}
+
+.hud-card strong {
+    font-size: 21px;
+    color: var(--dark);
+}
+
+/* 6. Game Stage */
+
+.game-stage {
+    position: relative;
+
+    width: 100%;
+    aspect-ratio: 16 / 9;
+
+    overflow: hidden;
+
+    background: #FFE7DC;
+
+    border: 4px solid #FFE0A0;
+    border-radius: 20px;
+
+    box-shadow: inset 0 0 15px rgba(73, 60, 99, 0.08);
+}
+
+#gameCanvas {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+}
+
+/* 7. Start Screen */
+
+.screen-overlay {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 15px;
+
+    background: rgba(73, 60, 99, 0.22);
+
+    backdrop-filter: blur(3px);
+
+    z-index: 5;
+}
+
+.start-card {
+    position: relative;
+
+    width: min(90%, 420px);
+
+    padding: 35px 25px;
+
+    background: var(--white);
+
+    border: 4px solid #FFE0A0;
+    border-radius: 25px;
+
+    text-align: center;
+
+    box-shadow: 0 12px 35px rgba(73, 60, 99, 0.2);
+}
+
+.start-decoration {
+    color: var(--yellow);
+    font-size: 35px;
+    margin-bottom: 8px;
+}
+
+.welcome-text {
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    color: var(--mint);
+}
+
+.start-card h2 {
+    margin: 12px 0;
+
+    font-size: clamp(25px, 5vw, 38px);
+
+    font-weight: 900;
+    color: var(--coral);
+}
+
+.start-description {
+    color: #8E829C;
+    font-size: 14px;
+
+    margin-bottom: 25px;
+}
+
+.start-hint {
+    margin-top: 18px;
+
+    font-size: 11px;
+    color: #A69BAF;
+}
+
+/* 8. Buttons */
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+
+    border: none;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+.primary-button {
+    width: 100%;
+
+    padding: 15px 25px;
+
+    background: var(--coral);
+    color: var(--white);
+
+    border-radius: 14px;
+
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: 1px;
+
+    box-shadow: 0 5px 0 #E46F80;
+}
+
+.primary-button:hover {
+    background: #FF7588;
+    transform: translateY(-2px);
+}
+
+.primary-button:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #E46F80;
+}
+
+.secondary-button {
+    padding: 11px 22px;
+
+    background: var(--purple);
+    color: var(--white);
+
+    border-radius: 12px;
+
+    font-size: 12px;
+    font-weight: 900;
+
+    box-shadow: 0 4px 0 #6046A7;
+}
+
+.secondary-button:hover {
+    background: #6E54BA;
+    transform: translateY(-2px);
+}
+
+.secondary-button:active {
+    transform: translateY(2px);
+}
+
+button:focus-visible {
+    outline: 3px solid var(--mint);
+    outline-offset: 4px;
+}
+
+/* 9. Game Status */
+
+.game-status {
+    position: absolute;
+
+    left: 50%;
+    bottom: 14px;
+
+    transform: translateX(-50%);
+
+    max-width: 90%;
+
+    padding: 9px 18px;
+
+    border-radius: 20px;
+
+    background: rgba(255, 255, 255, 0.9);
+
+    color: var(--dark);
+
+    font-size: 12px;
+    font-weight: bold;
+
+    text-align: center;
+
+    pointer-events: none;
+    z-index: 3;
+}
+
+/* 10. Footer */
+
+.game-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 12px;
+
+    margin-top: 18px;
+}
+
+.control-hint {
+    font-size: 12px;
+    color: #94869F;
+}
+
+.control-hint span {
+    display: inline-block;
+
+    padding: 5px 9px;
+
+    margin-right: 5px;
+
+    border-radius: 7px;
+
+    background: #F0EAFE;
+    color: var(--purple);
+
+    font-weight: 900;
+}
+
+/* 11. Hidden Elements */
+
+[hidden] {
+    display: none !important;
+}
+
+/* 12. Responsive Layout */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 12px 8px;
+    }
+
+    .game-wrapper {
+        padding: 12px;
+        border-radius: 20px;
+    }
+
+    .game-header {
+        margin-bottom: 15px;
+    }
+
+    .brand-icon {
+        width: 42px;
+        height: 42px;
+        font-size: 16px;
+    }
+
+    .game-hud {
+        gap: 7px;
+    }
+
+    .hud-card {
+        padding: 9px 5px;
+    }
+
+    .hud-card strong {
+        font-size: 16px;
+    }
+
+    .hud-label {
+        font-size: 9px;
+    }
+
+    .level-indicator {
+        padding: 8px 11px;
+        gap: 6px;
+    }
+
+    .game-stage {
+        border-width: 2px;
+        border-radius: 13px;
+    }
+
+    .start-card {
+        padding: 15px 12px;
+        border-width: 2px;
+        border-radius: 15px;
+    }
+
+    .start-decoration {
+        font-size: 20px;
+        margin-bottom: 3px;
+    }
+
+    .start-card h2 {
+        margin: 6px 0;
+    }
+
+    .start-description {
+        font-size: 11px;
+        margin-bottom: 12px;
+    }
+
+    .primary-button {
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    .start-hint {
+        margin-top: 8px;
+        font-size: 9px;
+    }
+
+    .game-status {
+        bottom: 5px;
+        padding: 5px 10px;
+        font-size: 9px;
+    }
+
+    .game-footer {
+        margin-top: 12px;
+    }
+}
+
+@media (max-width: 360px) {
+
+    .brand h1 {
+        font-size: 17px;
+    }
+
+    .brand p {
+        font-size: 10px;
+    }
+
+    .level-indicator strong {
+        font-size: 18px;
+    }
+
+    .game-hud {
+        gap: 4px;
+    }
+}

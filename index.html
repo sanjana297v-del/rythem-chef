@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fff0f3">
+    <meta name="description" content="Rhythm Chef - A colourful cooking rhythm game.">
+    <title>RHYTHM CHEF</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="game.js" defer></script>
+</head>
+<body>
+
+    <!-- Main Game Container -->
+    <main class="game-wrapper">
+
+        <!-- Game Header -->
+        <header class="game-header">
+            <div class="brand">
+                <span class="brand-icon">RC</span>
+                <div>
+                    <h1>RHYTHM CHEF</h1>
+                    <p>Cook it. Beat it. Serve it!</p>
+                </div>
+            </div>
+
+            <div class="level-indicator">
+                <span>LEVEL</span>
+                <strong id="levelDisplay">1</strong>
+            </div>
+        </header>
+
+        <!-- Game HUD -->
+        <section class="game-hud" aria-label="Game information">
+
+            <div class="hud-card">
+                <span class="hud-label">SCORE</span>
+                <strong id="scoreDisplay">0</strong>
+            </div>
+
+            <div class="hud-card">
+                <span class="hud-label">TIME</span>
+                <strong id="timerDisplay">00:00</strong>
+            </div>
+
+            <div class="hud-card">
+                <span class="hud-label">LEVEL</span>
+                <strong id="hudLevelDisplay">Level 1</strong>
+            </div>
+
+        </section>
+
+        <!-- Main Game Stage -->
+        <section class="game-stage" aria-label="Game scene">
+
+            <canvas
+                id="gameCanvas"
+                width="960"
+                height="540"
+                aria-label="Rhythm Chef cartoon kitchen game scene"
+                role="img">
+                Your browser does not support HTML5 Canvas.
+            </canvas>
+
+            <!-- Start Screen -->
+            <div class="screen-overlay" id="startScreen">
+
+                <div class="start-card">
+                    <div class="start-decoration">✦</div>
+
+                    <p class="welcome-text">WELCOME TO</p>
+
+                    <h2>RHYTHM CHEF</h2>
+
+                    <p class="start-description">
+                        Get ready to cook up some rhythm!
+                    </p>
+
+                    <button
+                        type="button"
+                        id="startButton"
+                        class="primary-button">
+                        START GAME
+                    </button>
+
+                    <p class="start-hint">
+                        Your kitchen adventure begins here!
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Game Status -->
+            <div
+                id="gameStatus"
+                class="game-status"
+                role="status"
+                aria-live="polite">
+                Welcome, Chef!
+            </div>
+
+        </section>
+
+        <!-- Game Controls -->
+        <footer class="game-footer">
+
+            <p class="control-hint">
+                <span>ESC</span> Pause / Resume
+            </p>
+
+            <button
+                type="button"
+                id="restartButton"
+                class="secondary-button"
+                hidden>
+                RESTART
+            </button>
+
+        </footer>
+
+    </main>
+
+</body>
+</html>
