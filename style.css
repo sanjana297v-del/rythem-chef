@@ -1179,3 +1179,748 @@ button:focus-visible {
         transform-origin: bottom right;
     }
 }
+
+/* =========================================
+   PHASE 04 — LEVEL 01 GAMEPLAY
+========================================= */
+
+.level-one-game {
+    z-index: 20;
+    background:
+        radial-gradient(circle at 15% 20%, #fff4df, transparent 35%),
+        linear-gradient(145deg, #f8eddb, #ead5b8);
+    color: #5b402d;
+    padding: 20px clamp(15px, 4vw, 50px);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+.level-one-game.hidden {
+    display: none !important;
+}
+
+
+/* GAME HEADER */
+
+.gameplay-header {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    align-items: center;
+    gap: 15px;
+    min-height: 65px;
+}
+
+.game-back-button {
+    justify-self: start;
+    padding: 10px 17px;
+    border: 1px solid #d5b995;
+    background: #fffaf0;
+    color: #705238;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+.gameplay-title {
+    text-align: center;
+}
+
+.gameplay-title span,
+.score-display span {
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: bold;
+    color: #a87945;
+}
+
+.gameplay-title h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(19px, 3vw, 28px);
+}
+
+.score-display {
+    justify-self: end;
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+}
+
+.score-display strong {
+    font-size: 25px;
+    color: #89633f;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* GAME VIEWS */
+
+.gameplay-view {
+    width: 100%;
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px 0;
+}
+
+.gameplay-view.hidden {
+    display: none !important;
+}
+
+
+/* RECIPE INTRODUCTION */
+
+.recipe-card {
+    width: min(600px, 100%);
+    padding: clamp(22px, 4vw, 40px);
+    text-align: center;
+    border: 1px solid #e3cfb0;
+    border-radius: 28px;
+    background: rgba(255, 250, 240, 0.95);
+    box-shadow: 0 18px 45px rgba(93, 62, 36, 0.13);
+    animation: recipeEnter 0.6s ease both;
+}
+
+@keyframes recipeEnter {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.recipe-art {
+    font-size: 70px;
+    margin-bottom: 12px;
+    animation: pancakeBounce 2s ease-in-out infinite;
+}
+
+@keyframes pancakeBounce {
+    50% { transform: translateY(-8px) rotate(5deg); }
+}
+
+.recipe-card h1,
+.completion-card h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(29px, 5vw, 43px);
+    color: #63442e;
+    margin: 10px 0;
+}
+
+.recipe-description {
+    font-size: 13px;
+    color: #92775a;
+    line-height: 1.7;
+}
+
+.ingredient-list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.ingredient {
+    padding: 13px 5px;
+    border-radius: 15px;
+    background: #f4e8d5;
+}
+
+.ingredient span {
+    font-size: 30px;
+}
+
+.ingredient p {
+    font-size: 11px;
+    color: #84684c;
+    margin-top: 5px;
+}
+
+#recipeChefMessage {
+    font-family: Georgia, serif;
+    font-style: italic;
+    color: #9b7248;
+    margin: 20px 0;
+    font-size: 14px;
+}
+
+
+/* BUTTONS */
+
+.cook-button,
+.action-button {
+    border: none;
+    border-radius: 30px;
+    padding: 14px 27px;
+    background: #826044;
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 7px 15px rgba(88, 59, 36, 0.16);
+    transition: 0.2s;
+}
+
+.cook-button:hover,
+.action-button:hover {
+    background: #60442f;
+    transform: translateY(-3px);
+}
+
+.action-button:active,
+.cook-button:active {
+    transform: scale(0.97);
+}
+
+
+/* GAME STATS */
+
+#rhythmGameplay {
+    flex-direction: column;
+    gap: 18px;
+}
+
+.game-stats {
+    width: min(850px, 100%);
+    display: grid;
+    grid-template-columns: 100px 1fr 100px;
+    gap: 15px;
+    align-items: center;
+    padding: 14px 20px;
+    border-radius: 17px;
+    background: rgba(255, 250, 240, 0.8);
+}
+
+.game-stats > div:not(.progress-area) {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.game-stats span {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: #a17b50;
+    font-weight: bold;
+}
+
+.game-stats strong {
+    font-size: 21px;
+    color: #63472f;
+}
+
+.progress-area {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.progress-track {
+    width: 100%;
+    height: 9px;
+    background: #e8d7be;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, #b88d56, #d5b36e);
+    border-radius: inherit;
+    transition: width 0.4s ease;
+}
+
+
+/* CHALLENGE CARD */
+
+.challenge-card {
+    width: min(850px, 100%);
+    min-height: 340px;
+    padding: clamp(20px, 3vw, 32px);
+    border: 1px solid #e2cfb2;
+    border-radius: 25px;
+    background: rgba(255, 250, 240, 0.95);
+    box-shadow: 0 14px 35px rgba(93, 62, 36, 0.1);
+    text-align: center;
+}
+
+.challenge-heading span {
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #b1844e;
+}
+
+.challenge-heading h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(22px, 4vw, 32px);
+    margin: 8px 0;
+    color: #61442f;
+}
+
+.challenge-heading p {
+    font-size: 12px;
+    color: #987e60;
+    line-height: 1.5;
+}
+
+.action-stage {
+    margin-top: 20px;
+}
+
+.action-stage.hidden {
+    display: none !important;
+}
+
+
+/* CHOP ACTION */
+
+.chop-illustration {
+    position: relative;
+    height: 110px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.chopping-board {
+    font-size: 60px;
+}
+
+.chop-ingredient {
+    font-size: 43px;
+    animation: ingredientWiggle 1.5s infinite;
+}
+
+.chop-knife {
+    font-size: 36px;
+}
+
+@keyframes ingredientWiggle {
+    50% { transform: rotate(-10deg) translateY(-4px); }
+}
+
+.rhythm-track {
+    position: relative;
+    width: min(430px, 90%);
+    height: 18px;
+    margin: 20px auto 15px;
+    border-radius: 20px;
+    background: #e8d7bd;
+    overflow: hidden;
+}
+
+.target-zone {
+    position: absolute;
+    left: 43%;
+    width: 14%;
+    height: 100%;
+    background: rgba(203, 160, 86, 0.55);
+    border-left: 2px solid #a87a3d;
+    border-right: 2px solid #a87a3d;
+}
+
+.rhythm-marker {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 10px;
+    border-radius: 20px;
+    background: #745239;
+    box-shadow: 0 0 9px rgba(116, 82, 57, 0.4);
+}
+
+.rhythm-instruction {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: #a17b50;
+    margin: 10px 0;
+}
+
+
+/* MIX ACTION */
+
+.mix-illustration {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin: 12px 0;
+}
+
+.mix-bowl {
+    font-size: 76px;
+    transition: transform 0.2s;
+}
+
+.mix-bowl.mixing {
+    animation: bowlMix 0.35s ease;
+}
+
+@keyframes bowlMix {
+    0% { transform: rotate(0); }
+    30% { transform: rotate(-15deg) scale(1.08); }
+    60% { transform: rotate(15deg) scale(1.08); }
+    100% { transform: rotate(0); }
+}
+
+.mix-spoon {
+    font-size: 40px;
+}
+
+.sequence-label {
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #a17b50;
+}
+
+.mix-sequence {
+    display: flex;
+    justify-content: center;
+    gap: 13px;
+    margin: 17px 0;
+}
+
+.mix-sequence span {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: #eee0ca;
+    color: #745239;
+    font-size: 20px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.mix-sequence span.active {
+    background: #806044;
+    color: white;
+    transform: scale(1.12);
+}
+
+.mix-sequence span.completed {
+    background: #9caf80;
+    color: white;
+}
+
+.mix-feedback {
+    min-height: 20px;
+    margin-top: 12px;
+    color: #9b754c;
+    font-size: 12px;
+}
+
+
+/* FLIP ACTION */
+
+.flip-illustration {
+    height: 130px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.pan-art {
+    font-size: 85px;
+}
+
+.pancake-art {
+    position: absolute;
+    font-size: 48px;
+    transform: translateY(-12px);
+}
+
+.pancake-art.flipping {
+    animation: pancakeFlip 0.65s ease;
+}
+
+@keyframes pancakeFlip {
+    0% { transform: translateY(-12px) rotate(0); }
+    45% { transform: translateY(-90px) rotate(180deg); }
+    100% { transform: translateY(-12px) rotate(360deg); }
+}
+
+.flip-meter {
+    width: min(430px, 90%);
+    margin: 10px auto 18px;
+}
+
+.flip-meter-track {
+    position: relative;
+    width: 100%;
+    height: 18px;
+    background: #e8d7bd;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.flip-perfect-zone {
+    position: absolute;
+    left: 43%;
+    width: 14%;
+    height: 100%;
+    background: rgba(203, 160, 86, 0.6);
+    border-left: 2px solid #a87a3d;
+    border-right: 2px solid #a87a3d;
+}
+
+.flip-marker {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 10px;
+    height: 100%;
+    background: #745239;
+    border-radius: 20px;
+}
+
+#flipStage > p {
+    font-size: 11px;
+    color: #987e60;
+    margin-bottom: 15px;
+}
+
+
+/* FEEDBACK */
+
+.action-feedback {
+    min-height: 25px;
+    margin-top: 14px;
+    color: #a47746;
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.action-feedback.perfect {
+    color: #668c53;
+}
+
+.action-feedback.good {
+    color: #b1844e;
+}
+
+.action-feedback.missed {
+    color: #b46f5b;
+}
+
+.gameplay-tip {
+    color: #92775a;
+    font-size: 11px;
+    margin-top: 8px;
+}
+
+
+/* COMPLETION */
+
+.completion-card {
+    width: min(540px, 100%);
+    padding: clamp(25px, 4vw, 40px);
+    border-radius: 28px;
+    border: 1px solid #e3cfb0;
+    background: #fffaf0;
+    box-shadow: 0 18px 45px rgba(93, 62, 36, 0.15);
+    text-align: center;
+    animation: recipeEnter 0.6s ease both;
+}
+
+.completed-recipe {
+    font-size: 72px;
+    margin: 8px;
+}
+
+.completion-confetti {
+    font-size: 25px;
+    animation: floatDecoration 2s ease-in-out infinite alternate;
+}
+
+.completed-name {
+    color: #987b5d;
+    font-family: Georgia, serif;
+}
+
+.star-rating {
+    font-size: 43px;
+    letter-spacing: 5px;
+    margin: 15px;
+    color: #d1ad59;
+}
+
+.final-score {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin: 20px;
+}
+
+.final-score span {
+    color: #a17b50;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.final-score strong {
+    color: #63472f;
+    font-size: 37px;
+}
+
+.completion-stats {
+    display: flex;
+    justify-content: center;
+    gap: 55px;
+    margin: 20px 0;
+}
+
+.completion-stats div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.completion-stats strong {
+    color: #806044;
+    font-size: 23px;
+}
+
+.completion-stats span {
+    color: #987e60;
+    font-size: 11px;
+}
+
+#completionMessage {
+    margin: 20px 0;
+    color: #8c704f;
+    font-family: Georgia, serif;
+    font-style: italic;
+}
+
+.completion-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.completion-buttons .back-button {
+    position: static;
+}
+
+
+/* FLOATING POINTS */
+
+.floating-points {
+    position: fixed;
+    z-index: 100;
+    pointer-events: none;
+    font-weight: bold;
+    color: #73945e;
+    animation: pointsFloat 0.9s ease forwards;
+}
+
+@keyframes pointsFloat {
+    0% { opacity: 0; transform: translateY(8px) scale(0.8); }
+    20% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-42px) scale(1.1); }
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+    .level-one-game {
+        padding: 12px;
+    }
+
+    .gameplay-header {
+        grid-template-columns: auto 1fr auto;
+        gap: 6px;
+    }
+
+    .game-back-button {
+        padding: 8px 10px;
+        font-size: 11px;
+    }
+
+    .score-display strong {
+        font-size: 19px;
+    }
+
+    .game-stats {
+        grid-template-columns: 65px 1fr 65px;
+        padding: 10px;
+        gap: 8px;
+    }
+
+    .game-stats strong {
+        font-size: 17px;
+    }
+
+    .challenge-card {
+        padding: 17px 12px;
+    }
+
+    .ingredient-list {
+        gap: 6px;
+    }
+
+    .ingredient span {
+        font-size: 24px;
+    }
+
+    .ingredient p {
+        font-size: 10px;
+    }
+
+    .mix-sequence {
+        gap: 7px;
+    }
+
+    .mix-sequence span {
+        width: 38px;
+        height: 38px;
+    }
+
+    .completion-stats {
+        gap: 35px;
+    }
+}
+
+@media (max-height: 650px) {
+    .recipe-card {
+        padding: 16px 25px;
+    }
+
+    .recipe-art {
+        font-size: 48px;
+        margin-bottom: 5px;
+    }
+
+    .ingredient-list {
+        margin: 12px 0;
+    }
+
+    .challenge-card {
+        padding: 15px;
+    }
+
+    .chop-illustration {
+        height: 75px;
+    }
+
+    .flip-illustration {
+        height: 85px;
+    }
+}

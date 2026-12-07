@@ -371,3 +371,251 @@
 <script src="game.js"></script>
 </body>
 </html>
+
+<!-- =====================================
+     PHASE 04 — LEVEL 01 GAMEPLAY
+===================================== -->
+
+<section id="levelOneGame" class="screen level-one-game hidden">
+
+    <header class="gameplay-header">
+        <button id="exitLevelButton" class="game-back-button" type="button">
+            ← Exit
+        </button>
+
+        <div class="gameplay-title">
+            <span>LEVEL 01</span>
+            <h2>The First Recipe</h2>
+        </div>
+
+        <div class="score-display">
+            <span>SCORE</span>
+            <strong id="scoreValue">0000</strong>
+        </div>
+    </header>
+
+    <!-- INTRODUCTION -->
+    <div id="recipeIntroduction" class="gameplay-view">
+
+        <div class="recipe-card">
+            <div class="recipe-art">🥞</div>
+
+            <p class="eyebrow">TODAY'S SPECIAL</p>
+
+            <h1>Mini Pancake Delight</h1>
+
+            <p class="recipe-description">
+                A little sweetness, a little rhythm and a perfect pancake!
+            </p>
+
+            <div class="ingredient-list">
+                <div class="ingredient">
+                    <span>🥚</span>
+                    <p>Egg</p>
+                </div>
+
+                <div class="ingredient">
+                    <span>🥛</span>
+                    <p>Milk</p>
+                </div>
+
+                <div class="ingredient">
+                    <span>🌾</span>
+                    <p>Flour</p>
+                </div>
+
+                <div class="ingredient">
+                    <span>🍯</span>
+                    <p>Honey</p>
+                </div>
+            </div>
+
+            <p id="recipeChefMessage">
+                "Ready, chef? Let's make something delicious!"
+            </p>
+
+            <button id="startCookingButton" class="cook-button" type="button">
+                START COOKING →
+            </button>
+        </div>
+
+    </div>
+
+
+    <!-- RHYTHM GAMEPLAY -->
+    <div id="rhythmGameplay" class="gameplay-view hidden">
+
+        <div class="game-stats">
+            <div>
+                <span>COMBO</span>
+                <strong id="comboValue">0</strong>
+            </div>
+
+            <div class="progress-area">
+                <span>RECIPE PROGRESS</span>
+                <div class="progress-track">
+                    <div id="recipeProgress" class="progress-fill"></div>
+                </div>
+            </div>
+
+            <div>
+                <span>PERFECTS</span>
+                <strong id="perfectValue">0</strong>
+            </div>
+        </div>
+
+
+        <div class="challenge-card">
+
+            <div class="challenge-heading">
+                <span id="actionNumber">ACTION 01 / 03</span>
+                <h2 id="actionTitle">CHOP THE INGREDIENTS</h2>
+                <p id="actionDescription">
+                    Press SPACE when the moving marker reaches the golden zone.
+                </p>
+            </div>
+
+
+            <div id="chopStage" class="action-stage">
+
+                <div class="chop-illustration">
+                    <div class="chopping-board">🪵</div>
+                    <div class="chop-ingredient">🥕</div>
+                    <div class="chop-knife">🔪</div>
+                </div>
+
+                <div class="rhythm-track" id="chopTrack">
+                    <div class="target-zone"></div>
+                    <div id="chopMarker" class="rhythm-marker"></div>
+                </div>
+
+                <p class="rhythm-instruction">
+                    PRESS SPACE OR TAP CHOP!
+                </p>
+
+                <button id="chopButton" class="action-button" type="button">
+                    CHOP!
+                </button>
+
+            </div>
+
+
+            <div id="mixStage" class="action-stage hidden">
+
+                <div class="mix-illustration">
+                    <div class="mix-bowl" id="mixBowl">🥣</div>
+                    <div class="mix-spoon">🥄</div>
+                </div>
+
+                <p class="sequence-label">FOLLOW THIS SEQUENCE</p>
+
+                <div id="mixSequence" class="mix-sequence">
+                    <span>←</span>
+                    <span>→</span>
+                    <span>↑</span>
+                    <span>↓</span>
+                </div>
+
+                <p id="mixInstruction">
+                    Press the arrows in the correct order.
+                </p>
+
+                <div id="mixFeedback" class="mix-feedback">
+                    Waiting for your first move...
+                </div>
+
+            </div>
+
+
+            <div id="flipStage" class="action-stage hidden">
+
+                <div class="flip-illustration">
+                    <div class="pan-art">🍳</div>
+                    <div id="pancakeArt" class="pancake-art">🥞</div>
+                </div>
+
+                <div class="flip-meter">
+                    <div class="flip-meter-track">
+                        <div class="flip-perfect-zone"></div>
+                        <div id="flipMarker" class="flip-marker"></div>
+                    </div>
+                </div>
+
+                <p>Time your flip when the marker reaches the golden zone!</p>
+
+                <button id="flipButton" class="action-button" type="button">
+                    FLIP PANCAKE!
+                </button>
+
+            </div>
+
+
+            <div id="actionFeedback" class="action-feedback">
+                Let's cook!
+            </div>
+
+        </div>
+
+        <div class="gameplay-tip">
+            <span>💡</span>
+            Don't worry about mistakes. Keep your rhythm!
+        </div>
+
+    </div>
+
+
+    <!-- LEVEL COMPLETION -->
+    <div id="levelCompleteScreen" class="gameplay-view completion-view hidden">
+
+        <div class="completion-card">
+
+            <div class="completion-confetti">✨ 🎉 ✨</div>
+
+            <div class="completed-recipe">🥞</div>
+
+            <p class="eyebrow">YOUR KITCHEN MASTERPIECE</p>
+
+            <h1>Level Completed!</h1>
+
+            <p class="completed-name">Mini Pancake Delight</p>
+
+            <div id="starRating" class="star-rating">
+                ☆ ☆ ☆
+            </div>
+
+            <div class="final-score">
+                <span>FINAL SCORE</span>
+                <strong id="finalScore">0000</strong>
+            </div>
+
+            <div class="completion-stats">
+                <div>
+                    <strong id="finalPerfects">0</strong>
+                    <span>Perfects</span>
+                </div>
+
+                <div>
+                    <strong id="finalCombo">0</strong>
+                    <span>Best Combo</span>
+                </div>
+            </div>
+
+            <p id="completionMessage">
+                Your first recipe is ready!
+            </p>
+
+            <div class="completion-buttons">
+                <button id="replayLevelButton" class="cook-button" type="button">
+                    ↻ REPLAY LEVEL
+                </button>
+
+                <button id="completionBackButton" class="back-button" type="button">
+                    BACK TO LEVELS
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
