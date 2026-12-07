@@ -123,3 +123,242 @@
 
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fff0f3">
+    <meta name="description" content="Rhythm Chef - Cook it. Beat it. Serve it!">
+    <title>RHYTHM CHEF</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="game.js" defer></script>
+</head>
+
+<body>
+
+    <!-- =================================
+         MAIN GAME CONTAINER
+    ================================== -->
+
+    <main class="game-wrapper">
+
+        <!-- HEADER -->
+
+        <header class="game-header">
+
+            <div class="brand">
+                <div class="brand-icon">RC</div>
+
+                <div class="brand-details">
+                    <h1>RHYTHM CHEF</h1>
+                    <p>Cook it. Beat it. Serve it!</p>
+                </div>
+            </div>
+
+            <div class="header-decoration" aria-hidden="true">
+                <span>♪</span>
+                <span>♫</span>
+                <span>♪</span>
+            </div>
+
+            <div class="level-indicator">
+                <span>LEVEL</span>
+                <strong id="levelDisplay">1</strong>
+            </div>
+
+        </header>
+
+
+        <!-- GAME HUD -->
+
+        <section class="game-hud" aria-label="Game information">
+
+            <div class="hud-card score-card">
+                <div class="hud-icon" aria-hidden="true">★</div>
+
+                <div>
+                    <span class="hud-label">SCORE</span>
+                    <strong id="scoreDisplay">0</strong>
+                </div>
+            </div>
+
+            <div class="hud-card timer-card">
+                <div class="hud-icon" aria-hidden="true">◷</div>
+
+                <div>
+                    <span class="hud-label">TIME</span>
+                    <strong id="timerDisplay">00:00</strong>
+                </div>
+            </div>
+
+            <div class="hud-card level-card">
+                <div class="hud-icon" aria-hidden="true">✦</div>
+
+                <div>
+                    <span class="hud-label">CURRENT LEVEL</span>
+                    <strong id="hudLevelDisplay">Level 1</strong>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- MAIN KITCHEN GAME STAGE -->
+
+        <section class="game-stage" aria-label="Rhythm Chef kitchen">
+
+            <canvas
+                id="gameCanvas"
+                width="960"
+                height="540"
+                role="img"
+                aria-label="Colourful cartoon kitchen with ingredients, cooking equipment and Chef Bella">
+
+                Your browser does not support HTML5 Canvas.
+
+            </canvas>
+
+
+            <!-- START SCREEN -->
+
+            <div class="screen-overlay" id="startScreen">
+
+                <div class="start-card">
+
+                    <div class="start-decoration" aria-hidden="true">
+                        ✦
+                    </div>
+
+                    <p class="welcome-text">WELCOME TO</p>
+
+                    <h2>RHYTHM CHEF</h2>
+
+                    <p class="start-description">
+                        Get ready to cook up some rhythm!
+                    </p>
+
+                    <button
+                        type="button"
+                        id="startButton"
+                        class="primary-button">
+
+                        START GAME
+
+                    </button>
+
+                    <p class="start-hint">
+                        Your kitchen adventure begins here!
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- GAME STATUS -->
+
+            <div
+                id="gameStatus"
+                class="game-status"
+                role="status"
+                aria-live="polite">
+
+                Welcome, Chef!
+
+            </div>
+
+        </section>
+
+
+        <!-- ACTION CONTROL AREA -->
+
+        <section class="action-section">
+
+            <div class="action-heading">
+                <h2>YOUR KITCHEN CONTROLS</h2>
+
+                <p>Four actions. One amazing chef!</p>
+            </div>
+
+            <div class="action-controls">
+
+                <button
+                    type="button"
+                    class="action-button chop-button"
+                    disabled
+                    aria-label="Chop action placeholder">
+
+                    <span class="action-icon" aria-hidden="true">✂</span>
+                    <span>CHOP</span>
+
+                </button>
+
+                <button
+                    type="button"
+                    class="action-button mix-button"
+                    disabled
+                    aria-label="Mix action placeholder">
+
+                    <span class="action-icon" aria-hidden="true">◉</span>
+                    <span>MIX</span>
+
+                </button>
+
+                <button
+                    type="button"
+                    class="action-button fry-button"
+                    disabled
+                    aria-label="Fry action placeholder">
+
+                    <span class="action-icon" aria-hidden="true">♨</span>
+                    <span>FRY</span>
+
+                </button>
+
+                <button
+                    type="button"
+                    class="action-button serve-button"
+                    disabled
+                    aria-label="Serve action placeholder">
+
+                    <span class="action-icon" aria-hidden="true">✧</span>
+                    <span>SERVE</span>
+
+                </button>
+
+            </div>
+
+            <p class="action-note">
+                Cooking controls will become available in future phases.
+            </p>
+
+        </section>
+
+
+        <!-- GAME FOOTER -->
+
+        <footer class="game-footer">
+
+            <p class="control-hint">
+                <span>ESC</span>
+                Pause / Resume
+            </p>
+
+            <button
+                type="button"
+                id="restartButton"
+                class="secondary-button"
+                hidden>
+
+                ↻ RESTART
+
+            </button>
+
+        </footer>
+
+    </main>
+
+</body>
+</html>
