@@ -1,174 +1,288 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#ffe4ed">
-
-    <title>Rhythm Chef | The Melody Café</title>
-
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="css/character.css">
-    <link rel="stylesheet" href="css/kitchen.css">
-    <link rel="stylesheet" href="css/interface.css">
-    <link rel="stylesheet" href="css/animations.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rhythm Chef — G0360</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
 </head>
-
 <body>
+  <div id="app" class="app-shell">
 
-    <main id="game">
-
-        <!-- MAIN MENU -->
-        <section id="main-menu" class="screen active">
-            <div class="menu-content">
-                <p class="menu-subtitle">WELCOME TO</p>
-                <h1>🍓 RHYTHM CHEF</h1>
-                <h2>The Melody Café</h2>
-                <p>Cook, dance and create magical recipes!</p>
-                <button id="start-game">START COOKING</button>
-            </div>
-        </section>
-
-        <!-- GAME SCREEN -->
-        <section id="game-screen" class="screen">
-
-            <header id="game-header">
-                <div class="game-logo">
-                    🍓 RHYTHM CHEF
-                </div>
-
-                <div class="game-stats">
-                    <span>⭐ Score: <strong id="score">0</strong></span>
-                    <span>❤️ <strong id="lives">3</strong></span>
-                </div>
-            </header>
-
-            <!-- KITCHEN ENVIRONMENT -->
-            <section id="kitchen">
-
-                <div id="kitchen-window">
-                    <span>🌸 MAGICAL GARDEN 🌸</span>
-                </div>
-
-                <div id="fairy-lights">✨ ✨ ✨ ✨ ✨</div>
-
-                <div id="ingredient-shelves">
-                    🍓 🥛 🥚 🍯
-                </div>
-
-                <!-- REFRIGERATOR -->
-                <div class="station refrigerator" id="refrigerator"
-                     data-station="refrigerator">
-                    <span class="station-art">🧊</span>
-                    <span>FRIDGE</span>
-                </div>
-
-                <!-- CHOPPING BOARD -->
-                <div class="station chopping-board" id="chopping-board"
-                     data-station="chopping">
-                    <span class="station-art">🔪</span>
-                    <span>CHOPPING BOARD</span>
-                </div>
-
-                <!-- STOVE -->
-                <div class="station stove" id="stove"
-                     data-station="stove">
-                    <span class="station-art">🍳</span>
-                    <span>STOVE</span>
-                </div>
-
-                <!-- SERVING COUNTER -->
-                <div class="station serving-counter" id="serving-counter"
-                     data-station="serving">
-                    <span class="station-art">🍽️</span>
-                    <span>SERVING</span>
-                </div>
-
-                <!-- ARIA -->
-                <div id="aria" class="character">
-                    <div class="character-hair">〰️</div>
-                    <div class="character-head">
-                        <span class="hair-clip">🍓</span>
-                        <span class="character-eyes">◕ ◕</span>
-                        <span class="character-mouth">ᴗ</span>
-                    </div>
-                    <div class="character-body">
-                        <span class="apron">🍓</span>
-                    </div>
-                    <div class="character-feet">
-                        <span>👟</span>
-                        <span>👟</span>
-                    </div>
-                </div>
-
-                <div id="interaction-hint" class="hidden">
-                    Press E to interact
-                </div>
-
-            </section>
-
-            <!-- RECIPE AND RHYTHM INTERFACE -->
-            <footer id="game-interface">
-
-                <div id="recipe-card">
-                    <h3>🍓 STRAWBERRY PANCAKES</h3>
-                    <p id="recipe-progress">Ingredients: 0 / 6</p>
-                </div>
-
-                <div id="rhythm-interface">
-                    <p>STRAWBERRY SWING</p>
-                    <div id="beat-markers">
-                        <span class="beat-marker">1</span>
-                        <span class="beat-marker">2</span>
-                        <span class="beat-marker">3</span>
-                        <span class="beat-marker">4</span>
-                    </div>
-                    <button id="music-toggle">♫ PLAY MUSIC</button>
-                </div>
-
-                <div id="interaction-status">
-                    Explore your kitchen!
-                </div>
-
-            </footer>
-
-        </section>
-
-        <!-- RESULTS SCREEN -->
-        <section id="results-screen" class="screen">
-            <div class="results-content">
-                <h1>🍓 CAFÉ RESULTS 🍓</h1>
-                <p id="final-score">Score: 0</p>
-                <button id="retry-game">PLAY AGAIN</button>
-            </div>
-        </section>
-
-        <!-- INTERACTION PANEL -->
-        <div id="interaction-panel" class="hidden">
-            <div class="panel-content">
-                <button id="close-panel" aria-label="Close panel">✕</button>
-                <div id="panel-body"></div>
-            </div>
+    <!-- =========================================================
+         MAIN MENU SCREEN
+         ========================================================= -->
+    <section id="menuScreen" class="screen active" aria-label="Main Menu">
+      <div class="menu-card">
+        <div class="menu-badge">GAME ID: G0360 · RHYTHM COOKING</div>
+        <div class="logo-lockup">
+          <span class="logo-emblem" aria-hidden="true">🍳</span>
+          <div>
+            <h1 class="game-title">RHYTHM CHEF</h1>
+            <p class="game-tagline">Slice on the Beat. Sizzle in Sync. Serve Perfection.</p>
+          </div>
+          <span class="logo-emblem" aria-hidden="true">♪</span>
         </div>
 
-    </main>
+        <div class="menu-stats-bar">
+          <div class="stat-chip">
+            <span class="chip-label">BEST SCORE</span>
+            <strong id="menuBestScore">0</strong>
+          </div>
+          <div class="stat-chip">
+            <span class="chip-label">UNLOCKED</span>
+            <strong id="menuUnlockedText">Level 1 / 4</strong>
+          </div>
+          <button type="button" id="soundToggleMenuBtn" class="sound-pill" aria-pressed="true">
+            <span id="soundMenuIcon">🔊</span>
+            <span id="soundMenuLabel">Sound: ON</span>
+          </button>
+        </div>
 
-    <script src="js/gameState.js" defer></script>
-    <script src="js/audio.js" defer></script>
-    <script src="js/character.js" defer></script>
-    <script src="js/collisions.js" defer></script>
-    <script src="js/movement.js" defer></script>
-    <script src="js/stations.js" defer></script>
-    <script src="js/inventory.js" defer></script>
-    <script src="js/rhythmEngine.js" defer></script>
-    <script src="js/chopping.js" defer></script>
-    <script src="js/cooking.js" defer></script>
-    <script src="js/decoration.js" defer></script>
-    <script src="js/scoring.js" defer></script>
-    <script src="js/level1.js" defer></script>
-    <script src="js/levelManager.js" defer></script>
-    <script src="game.js" defer></script>
+        <div class="controls-preview" aria-label="Keyboard Controls">
+          <h2>KITCHEN CONTROLS</h2>
+          <div class="key-grid">
+            <div class="key-item"><kbd>A</kbd><span>Chop</span></div>
+            <div class="key-item"><kbd>S</kbd><span>Stir</span></div>
+            <div class="key-item"><kbd>D</kbd><span>Fry</span></div>
+            <div class="key-item"><kbd>F</kbd><span>Flip</span></div>
+            <div class="key-item"><kbd class="kbd-wide">SPACE</kbd><span>Serve</span></div>
+            <div class="key-item"><kbd>P</kbd><span>Pause</span></div>
+            <div class="key-item"><kbd>R</kbd><span>Restart</span></div>
+          </div>
+        </div>
 
+        <nav class="menu-actions" aria-label="Primary Menu">
+          <button type="button" id="playBtn" class="btn btn-primary">▶ PLAY GAME</button>
+          <button type="button" id="levelSelectBtn" class="btn btn-secondary">★ LEVEL SELECTION</button>
+          <div class="menu-sub-row">
+            <button type="button" id="howToPlayBtn" class="btn btn-ghost">? HOW TO PLAY</button>
+            <button type="button" id="creditsBtn" class="btn btn-ghost">✦ CREDITS</button>
+          </div>
+        </nav>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         LEVEL SELECTION SCREEN
+         ========================================================= -->
+    <section id="levelScreen" class="screen" aria-label="Level Selection">
+      <div class="panel-card panel-wide">
+        <div class="panel-header">
+          <div>
+            <span class="eyebrow">SELECT YOUR SHIFT</span>
+            <h2>FOUR CULINARY CHALLENGES</h2>
+          </div>
+          <button type="button" id="levelBackBtn" class="btn btn-ghost btn-sm">← BACK</button>
+        </div>
+        <div id="levelGrid" class="level-grid"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         HOW TO PLAY SCREEN
+         ========================================================= -->
+    <section id="howToScreen" class="screen" aria-label="How to Play">
+      <div class="panel-card">
+        <div class="panel-header">
+          <div>
+            <span class="eyebrow">CHEF HANDBOOK</span>
+            <h2>HOW TO PLAY</h2>
+          </div>
+          <button type="button" id="howToBackBtn" class="btn btn-ghost btn-sm">← BACK</button>
+        </div>
+
+        <div class="guide-grid">
+          <div class="guide-block">
+            <h3>1. Hit Cooking Cues on the Beat</h3>
+            <p>Watch musical note badges glide along the bottom beat track. When a cue enters the golden <strong>TARGET ZONE</strong>, press its matching key:</p>
+            <ul class="guide-list">
+              <li><kbd>A</kbd> Chop ingredients</li>
+              <li><kbd>S</kbd> Stir sauces &amp; batters</li>
+              <li><kbd>D</kbd> Fry in the hot skillet</li>
+              <li><kbd>F</kbd> Flip food cleanly</li>
+              <li><kbd>SPACE</kbd> Plate &amp; serve the finished dish</li>
+            </ul>
+          </div>
+
+          <div class="guide-block">
+            <h3>2. Timing, Combos &amp; Hazards</h3>
+            <ul class="guide-list">
+              <li><strong class="tag-perfect">PERFECT</strong> (+100 + Combo Bonus): Dead-center timing.</li>
+              <li><strong class="tag-good">GOOD</strong> (+50): Slightly early or late.</li>
+              <li><strong class="tag-miss">MISS</strong> (0 pts): Missed cues, wrong keys, or burnt food cost Health.</li>
+              <li><strong class="tag-hazard">⚠ HAZARD</strong> (Lv 2+): Do <em>not</em> press any key on hazard cues—let them pass!</li>
+              <li><strong class="tag-burn">🔥 BURN GAUGE</strong> (Lv 2+): Keep cooking on beat before the pan overheats!</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="panel-footer">
+          <button type="button" id="howToPlayStartBtn" class="btn btn-primary">▶ START LEVEL 1</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CREDITS SCREEN
+         ========================================================= -->
+    <section id="creditsScreen" class="screen" aria-label="Credits">
+      <div class="panel-card panel-compact">
+        <div class="panel-header">
+          <div>
+            <span class="eyebrow">G0360 · RHYTHM CHEF</span>
+            <h2>CREDITS</h2>
+          </div>
+          <button type="button" id="creditsBackBtn" class="btn btn-ghost btn-sm">← BACK</button>
+        </div>
+        <div class="credits-body">
+          <p><strong>Game Title:</strong> Rhythm Chef (G0360)</p>
+          <p><strong>Engine:</strong> HTML5 Canvas 2D, CSS3 &amp; Modular Vanilla JavaScript</p>
+          <p><strong>Audio Synthesis:</strong> Procedural Web Audio API Soundtrack &amp; Kitchen SFX</p>
+          <p><strong>Levels:</strong> Kitchen Training · Rush Hour Kitchen · Musical Master Chef · Ultimate Chef Challenge</p>
+          <p class="credits-note">Designed as a complete 4-level rhythm-cooking web game with localStorage high-score &amp; unlock persistence.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         GAMEPLAY SCREEN (HUD + HTML5 CANVAS + OVERLAYS)
+         ========================================================= -->
+    <section id="gameScreen" class="screen game-screen" aria-label="Gameplay">
+      <!-- Top HUD -->
+      <header class="hud-top">
+        <div class="hud-group hud-left">
+          <div class="hud-pill level-pill">
+            <span class="hud-label" id="hudDifficulty">EASY</span>
+            <strong id="hudLevelTitle">LV 1 · Kitchen Training</strong>
+          </div>
+          <div class="hud-pill dish-pill">
+            <span class="hud-label">CURRENT DISH</span>
+            <strong id="hudDishName">Sunny Bistro Pancakes</strong>
+          </div>
+        </div>
+
+        <div class="hud-group hud-center">
+          <div class="hud-metric">
+            <span class="hud-label">TIME</span>
+            <strong id="hudTimer" class="metric-val">01:00</strong>
+          </div>
+          <div class="hud-metric health-metric">
+            <div class="metric-row">
+              <span class="hud-label">HEALTH</span>
+              <strong id="hudHealthText" class="metric-small">100%</strong>
+            </div>
+            <div class="bar-track">
+              <div id="hudHealthBar" class="bar-fill health-fill" style="width: 100%"></div>
+            </div>
+          </div>
+          <div class="hud-metric progress-metric">
+            <div class="metric-row">
+              <span class="hud-label">PROGRESS</span>
+              <strong id="hudProgressText" class="metric-small">0 / 5</strong>
+            </div>
+            <div class="bar-track">
+              <div id="hudProgressBar" class="bar-fill progress-fill" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-group hud-right">
+          <div class="hud-metric">
+            <span class="hud-label">SCORE</span>
+            <strong id="hudScore" class="metric-val">0</strong>
+          </div>
+          <div class="hud-metric">
+            <span class="hud-label">COMBO</span>
+            <strong id="hudCombo" class="metric-val combo-accent">0x</strong>
+          </div>
+          <div class="hud-buttons">
+            <button type="button" id="soundToggleGameBtn" class="icon-btn" title="Toggle Sound">🔊</button>
+            <button type="button" id="pauseBtn" class="icon-btn" title="Pause (P)">⏸</button>
+            <button type="button" id="restartHudBtn" class="icon-btn" title="Restart (R)">↻</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main HTML5 Canvas Stage -->
+      <div class="canvas-stage-wrap">
+        <canvas
+          id="gameCanvas"
+          width="1280"
+          height="680"
+          aria-label="Rhythm Chef HTML5 Canvas Kitchen"
+        >Your browser does not support HTML5 Canvas.</canvas>
+
+        <!-- Pause Overlay -->
+        <div id="pauseOverlay" class="stage-overlay hidden" role="dialog" aria-modal="true" aria-label="Game Paused">
+          <div class="overlay-card">
+            <span class="eyebrow">KITCHEN BREAK</span>
+            <h2>GAME PAUSED</h2>
+            <p class="overlay-sub">Press <kbd>P</kbd> or click Resume to jump back onto the beat.</p>
+            <div class="overlay-actions">
+              <button type="button" id="resumeBtn" class="btn btn-primary">▶ RESUME</button>
+              <button type="button" id="pauseRestartBtn" class="btn btn-secondary">↻ RESTART LEVEL</button>
+              <button type="button" id="pauseMenuBtn" class="btn btn-ghost">⌂ MAIN MENU</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Victory / Defeat Result Overlay -->
+        <div id="resultOverlay" class="stage-overlay hidden" role="dialog" aria-modal="true" aria-label="Level Results">
+          <div class="overlay-card result-card">
+            <div id="resultBadge" class="result-badge">★ SERVICE COMPLETE ★</div>
+            <h2 id="resultTitle">ORDER UP!</h2>
+            <p id="resultReason" class="overlay-sub">Dish served with flawless rhythm!</p>
+
+            <div id="resultStars" class="result-stars" aria-label="Star Rating">★★★</div>
+
+            <div class="result-stats-grid">
+              <div class="res-stat"><span>SCORE</span><strong id="resScore">0</strong></div>
+              <div class="res-stat"><span>BEST</span><strong id="resBest">0</strong></div>
+              <div class="res-stat"><span>MAX COMBO</span><strong id="resCombo">0x</strong></div>
+              <div class="res-stat"><span>PERFECT</span><strong id="resPerfect" class="tag-perfect">0</strong></div>
+              <div class="res-stat"><span>GOOD</span><strong id="resGood" class="tag-good">0</strong></div>
+              <div class="res-stat"><span>MISS</span><strong id="resMiss" class="tag-miss">0</strong></div>
+            </div>
+
+            <div id="unlockNotice" class="unlock-notice hidden">🎉 Next Level Unlocked!</div>
+
+            <div class="overlay-actions">
+              <button type="button" id="nextLevelBtn" class="btn btn-primary hidden">NEXT LEVEL ▶</button>
+              <button type="button" id="retryBtn" class="btn btn-secondary">↻ RETRY</button>
+              <button type="button" id="resultMenuBtn" class="btn btn-ghost">⌂ MAIN MENU</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom HUD: Detailed Counters & Quick Control Reminder -->
+      <footer class="hud-bottom">
+        <div class="hit-counters">
+          <span class="hit-badge perfect">PERFECT: <strong id="hudPerfect">0</strong></span>
+          <span class="hit-badge good">GOOD: <strong id="hudGood">0</strong></span>
+          <span class="hit-badge miss">MISS: <strong id="hudMiss">0</strong></span>
+        </div>
+        <div class="bottom-controls">
+          <span><kbd>A</kbd> Chop</span>
+          <span><kbd>S</kbd> Stir</span>
+          <span><kbd>D</kbd> Fry</span>
+          <span><kbd>F</kbd> Flip</span>
+          <span><kbd>SPACE</kbd> Serve</span>
+          <span><kbd>P</kbd> Pause</span>
+          <span><kbd>R</kbd> Restart</span>
+        </div>
+      </footer>
+    </section>
+
+  </div>
+
+  <script src="game.js"></script>
 </body>
 </html>
