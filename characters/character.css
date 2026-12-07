@@ -1,0 +1,332 @@
+
+/* =========================================
+   RHYTHM CHEF - ARIA BELLE
+   2D CHARACTER DESIGN
+   ========================================= */
+
+#aria {
+    position: absolute;
+    left: 12%;
+    bottom: 8%;
+    width: 95px;
+    height: 185px;
+    z-index: 20;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    transform-origin: center bottom;
+    transition: left 0.08s linear;
+    pointer-events: none;
+}
+
+/* LONG CHOCOLATE HAIR */
+
+.character-hair {
+    position: absolute;
+    top: 7px;
+    left: 8px;
+    width: 80px;
+    height: 105px;
+
+    background: #543126;
+    border-radius: 48% 48% 35% 35%;
+
+    box-shadow:
+        -7px 10px 0 #70402f,
+        7px 13px 0 #46271f;
+
+    z-index: 1;
+}
+
+.character-hair::before,
+.character-hair::after {
+    content: "";
+    position: absolute;
+    top: 35px;
+    width: 17px;
+    height: 83px;
+    background: #65402e;
+    border-radius: 50%;
+}
+
+.character-hair::before {
+    left: -7px;
+    transform: rotate(8deg);
+}
+
+.character-hair::after {
+    right: -7px;
+    transform: rotate(-8deg);
+}
+
+/* CHARACTER HEAD */
+
+.character-head {
+    position: absolute;
+    top: 18px;
+    left: 20px;
+
+    width: 58px;
+    height: 68px;
+
+    background: #ffd8b9;
+    border: 2px solid #d9a17e;
+    border-radius: 45% 45% 48% 48%;
+
+    z-index: 3;
+}
+
+/* FACE */
+
+.character-eyes {
+    position: absolute;
+    top: 29px;
+    left: 9px;
+    width: 39px;
+
+    display: flex;
+    justify-content: space-between;
+
+    color: #765039;
+    font-size: 13px;
+}
+
+.character-mouth {
+    position: absolute;
+    top: 43px;
+    left: 24px;
+
+    color: #b45e65;
+    font-size: 12px;
+}
+
+/* STRAWBERRY HAIR CLIP */
+
+.hair-clip {
+    position: absolute;
+    top: 3px;
+    right: 0;
+
+    font-size: 17px;
+    transform: rotate(15deg);
+    z-index: 5;
+}
+
+/* CHEF DRESS */
+
+.character-body {
+    position: absolute;
+    top: 80px;
+    left: 8px;
+
+    width: 80px;
+    height: 80px;
+
+    background: linear-gradient(
+        135deg,
+        #ffb5cd,
+        #ed7fa8
+    );
+
+    clip-path: polygon(
+        28% 0,
+        72% 0,
+        100% 100%,
+        0 100%
+    );
+
+    border-radius: 12px;
+    z-index: 2;
+}
+
+/* WHITE STRAWBERRY APRON */
+
+.apron {
+    position: absolute;
+    top: 12px;
+    left: 20px;
+
+    width: 40px;
+    height: 60px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #fffaf5;
+    border-radius: 8px 8px 12px 12px;
+
+    border: 1px solid #e8d6d0;
+    font-size: 19px;
+}
+
+/* CHEF DRESS COLLAR */
+
+.character-body::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 26px;
+
+    width: 28px;
+    height: 20px;
+
+    background: #fff4f6;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+/* ARMS */
+
+.character-body::after {
+    content: "";
+    position: absolute;
+    top: 17px;
+    left: -12px;
+
+    width: 20px;
+    height: 53px;
+
+    background: #f7a9c0;
+    border-radius: 20px;
+
+    box-shadow: 84px 0 0 #f7a9c0;
+}
+
+/* PINK SHOES */
+
+.character-feet {
+    position: absolute;
+    bottom: 0;
+    left: 16px;
+
+    width: 65px;
+
+    display: flex;
+    justify-content: space-between;
+
+    font-size: 21px;
+    z-index: 4;
+}
+
+/* IDLE ANIMATION */
+
+#aria.idle {
+    animation: ariaIdle 2.5s ease-in-out infinite;
+}
+
+@keyframes ariaIdle {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-3px);
+    }
+}
+
+/* WALKING ANIMATION */
+
+#aria.walking {
+    animation: ariaWalk 0.35s ease-in-out infinite alternate;
+}
+
+#aria.walking .character-feet span:first-child {
+    animation: leftFoot 0.35s infinite alternate;
+}
+
+#aria.walking .character-feet span:last-child {
+    animation: rightFoot 0.35s infinite alternate;
+}
+
+@keyframes ariaWalk {
+    from {
+        transform: translateY(0) rotate(-2deg);
+    }
+
+    to {
+        transform: translateY(-4px) rotate(2deg);
+    }
+}
+
+@keyframes leftFoot {
+    from {
+        transform: translateY(-2px) rotate(-10deg);
+    }
+
+    to {
+        transform: translateY(4px) rotate(10deg);
+    }
+}
+
+@keyframes rightFoot {
+    from {
+        transform: translateY(4px) rotate(10deg);
+    }
+
+    to {
+        transform: translateY(-2px) rotate(-10deg);
+    }
+}
+
+/* INTERACTION ANIMATION */
+
+#aria.interacting {
+    animation: ariaInteract 0.45s ease-in-out;
+}
+
+@keyframes ariaInteract {
+    0% {
+        transform: translateY(0);
+    }
+
+    30% {
+        transform: translateY(-8px);
+    }
+
+    65% {
+        transform: translateY(1px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+/* JUMP ANIMATION */
+
+#aria.jumping {
+    animation: ariaJump 0.65s ease-out;
+}
+
+@keyframes ariaJump {
+    0% {
+        transform: translateY(0);
+    }
+
+    45% {
+        transform: translateY(-65px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE CHARACTER */
+
+@media (max-width: 700px) {
+    #aria {
+        transform: scale(0.8);
+        transform-origin: center bottom;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #aria,
+    #aria * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}

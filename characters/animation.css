@@ -1,0 +1,294 @@
+
+/* =====================================
+   RHYTHM CHEF - ANIMATIONS
+   File: css/animations.css
+===================================== */
+
+/* General smooth transitions */
+* {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button,
+.station,
+.ingredient-card,
+#interaction-panel,
+#recipe-card {
+    transition:
+        transform 0.2s ease,
+        opacity 0.2s ease,
+        background-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+/* Aria: idle breathing */
+#aria.idle {
+    animation: ariaBreathing 2.2s ease-in-out infinite;
+}
+
+@keyframes ariaBreathing {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-4px);
+    }
+}
+
+/* Aria: walking */
+#aria.walking {
+    animation: ariaWalking 0.32s ease-in-out infinite alternate;
+}
+
+@keyframes ariaWalking {
+    from {
+        transform: translateY(0) rotate(-2deg);
+    }
+
+    to {
+        transform: translateY(-5px) rotate(2deg);
+    }
+}
+
+/* Aria: interacting */
+#aria.interacting {
+    animation: ariaInteracting 0.45s ease-in-out infinite alternate;
+}
+
+@keyframes ariaInteracting {
+    from {
+        transform: translateY(0) scale(1);
+    }
+
+    to {
+        transform: translateY(-3px) scale(1.03);
+    }
+}
+
+/* Aria: jumping */
+#aria.jumping {
+    animation: ariaJump 0.45s ease-out;
+}
+
+@keyframes ariaJump {
+    0% {
+        transform: translateY(0);
+    }
+
+    45% {
+        transform: translateY(-55px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+/* Character blinking */
+.character-eyes {
+    animation: eyeBlink 4s infinite;
+    transform-origin: center;
+}
+
+@keyframes eyeBlink {
+    0%, 46%, 50%, 100% {
+        transform: scaleY(1);
+    }
+
+    48% {
+        transform: scaleY(0.12);
+    }
+}
+
+/* Fairy lights */
+#fairy-lights {
+    animation: fairyGlow 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes fairyGlow {
+    from {
+        filter: brightness(0.9);
+    }
+
+    to {
+        filter: brightness(1.25);
+    }
+}
+
+/* Magical window glow */
+#kitchen-window {
+    animation: windowGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes windowGlow {
+    from {
+        box-shadow: 0 0 12px rgba(255, 210, 225, 0.25);
+    }
+
+    to {
+        box-shadow: 0 0 25px rgba(255, 210, 225, 0.65);
+    }
+}
+
+/* Nearby station highlight */
+.station.nearby {
+    animation: stationPulse 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes stationPulse {
+    from {
+        filter: brightness(1);
+    }
+
+    to {
+        filter: brightness(1.15);
+    }
+}
+
+/* Interaction hint */
+#interaction-hint {
+    animation: hintFloat 1.4s ease-in-out infinite;
+}
+
+@keyframes hintFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+/* Beat marker pulse */
+.beat-marker.active {
+    animation: beatPulse 0.22s ease-out;
+}
+
+@keyframes beatPulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.35);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Rhythm feedback */
+.perfect-feedback {
+    animation: perfectPop 0.45s ease-out;
+}
+
+@keyframes perfectPop {
+    0% {
+        opacity: 0;
+        transform: scale(0.6);
+    }
+
+    55% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.miss-feedback {
+    animation: missShake 0.3s ease-in-out;
+}
+
+@keyframes missShake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-5px);
+    }
+
+    75% {
+        transform: translateX(5px);
+    }
+}
+
+/* Ingredient collection */
+.ingredient-collected {
+    animation: ingredientCollect 0.45s ease-out;
+}
+
+@keyframes ingredientCollect {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    60% {
+        transform: scale(1.18);
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Panel appearance */
+#interaction-panel:not(.hidden) {
+    animation: panelAppear 0.25s ease-out;
+}
+
+@keyframes panelAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Buttons */
+button:hover {
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+/* Result screen */
+#results-screen:not(.hidden) {
+    animation: resultsAppear 0.6s ease-out;
+}
+
+@keyframes resultsAppear {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
