@@ -1,9 +1,10 @@
 
 /* =========================================
    RHYTHM CHEF
-   PHASES 01 + 02 + 03
-   Main JavaScript
+   PHASES 01 + 02 + 03 + 04 + 05
+   Integrated Main JavaScript
 ========================================= */
+
 
 /* =========================================
    1. GET HTML ELEMENTS
@@ -37,8 +38,9 @@ const introDescription = document.getElementById("introDescription");
 const introDifficulty = document.getElementById("introDifficulty");
 const introArtwork = document.getElementById("introArtwork");
 
+
 /* =========================================
-   2. AUDIO SYSTEM — PHASE 1
+   2. AUDIO SYSTEM — PHASE 01 + 02
 ========================================= */
 
 let soundEnabled = false;
@@ -47,14 +49,13 @@ let masterGain = null;
 let ambienceStarted = false;
 
 function initializeAudio() {
-
     if (audioContext) return;
 
     const AudioContextClass =
         window.AudioContext || window.webkitAudioContext;
 
     if (!AudioContextClass) {
-        console.warn("Web Audio is not supported in this browser.");
+        console.warn("Web Audio is not supported.");
         return;
     }
 
@@ -62,17 +63,14 @@ function initializeAudio() {
 
     masterGain = audioContext.createGain();
     masterGain.gain.value = 0;
-
     masterGain.connect(audioContext.destination);
 }
 
 function startAmbience() {
-
     if (!audioContext || !masterGain || ambienceStarted) return;
 
     const oscillatorOne = audioContext.createOscillator();
     const oscillatorTwo = audioContext.createOscillator();
-
     const ambienceGain = audioContext.createGain();
 
     oscillatorOne.type = "sine";
@@ -85,7 +83,6 @@ function startAmbience() {
 
     oscillatorOne.connect(ambienceGain);
     oscillatorTwo.connect(ambienceGain);
-
     ambienceGain.connect(masterGain);
 
     oscillatorOne.start();
@@ -95,18 +92,14 @@ function startAmbience() {
 }
 
 async function setSoundEnabled(enabled) {
-
     soundEnabled = enabled;
 
     if (soundEnabled) {
-
         initializeAudio();
 
         if (audioContext) {
-
             try {
                 await audioContext.resume();
-
                 startAmbience();
 
                 masterGain.gain.setTargetAtTime(
@@ -114,14 +107,11 @@ async function setSoundEnabled(enabled) {
                     audioContext.currentTime,
                     0.2
                 );
-
             } catch (error) {
                 console.error("Could not start audio:", error);
             }
         }
-
     } else if (audioContext && masterGain) {
-
         masterGain.gain.setTargetAtTime(
             0,
             audioContext.currentTime,
@@ -133,7 +123,6 @@ async function setSoundEnabled(enabled) {
 }
 
 function updateSoundInterface() {
-
     if (soundLabel) {
         soundLabel.textContent = soundEnabled
             ? "Sound: ON"
@@ -152,13 +141,13 @@ function updateSoundInterface() {
 }
 
 function playClickSound() {
-
     if (!soundEnabled || !audioContext || !masterGain) return;
 
     const oscillator = audioContext.createOscillator();
     const clickGain = audioContext.createGain();
 
     oscillator.type = "sine";
+
     oscillator.frequency.setValueAtTime(
         520,
         audioContext.currentTime
@@ -191,16 +180,17 @@ function playClickSound() {
     oscillator.stop(audioContext.currentTime + 0.15);
 }
 
+
 /* =========================================
-   3. SCREEN NAVIGATION — PHASE 2 + 3
+   3. SCREEN NAVIGATION — PHASE 02 + 03 + 04
 ========================================= */
 
 function showScreen(screenToShow) {
-
     const screens = [
         mainMenu,
         levelSelection,
-        levelIntroduction
+        levelIntroduction,
+        document.getElementById("levelOneGame")
     ];
 
     screens.forEach(screen => {
@@ -213,158 +203,118 @@ function showScreen(screenToShow) {
 }
 
 function closeMenuPanels() {
-
     settingsPanel?.classList.add("hidden");
     instructionsPanel?.classList.add("hidden");
 }
 
+
 /* =========================================
-   4. CHEF REACTIONS — PHASE 1 + 2 + 3
+   4. CHEF REACTIONS — PHASE 01 + 02 + 03
 ========================================= */
 
 function chefReact(message) {
-
     if (chefMessage && message) {
         chefMessage.textContent = message;
     }
 
     if (chefCharacter) {
-
         chefCharacter.classList.remove("chef-reaction");
 
-        // Restart animation without creating another element
         void chefCharacter.offsetWidth;
 
         chefCharacter.classList.add("chef-reaction");
     }
 }
 
+
 /* =========================================
-   5. MAIN MENU — PHASE 2
+   5. MAIN MENU — PHASE 02
 ========================================= */
 
-// Settings
 settingsButton?.addEventListener("click", () => {
-
     closeMenuPanels();
-
     settingsPanel?.classList.remove("hidden");
-
     playClickSound();
 });
 
-// How to Play
 howToPlayButton?.addEventListener("click", () => {
-
     closeMenuPanels();
-
     instructionsPanel?.classList.remove("hidden");
-
     playClickSound();
 });
 
-// Close modal buttons
 document.querySelectorAll("[data-close]").forEach(button => {
-
     button.addEventListener("click", () => {
-
         closeMenuPanels();
-
         playClickSound();
     });
 });
 
-// Close modal when clicking outside the card
 [settingsPanel, instructionsPanel].forEach(panel => {
-
     panel?.addEventListener("click", event => {
-
         if (event.target === panel) {
             closeMenuPanels();
         }
     });
 });
 
-// Sound button in the top bar
 soundButton?.addEventListener("click", async () => {
-
     await setSoundEnabled(!soundEnabled);
 });
 
-// Sound button inside Settings
 settingsSoundButton?.addEventListener("click", async () => {
-
     await setSoundEnabled(!soundEnabled);
 });
 
-// Escape key closes open modal panels
 document.addEventListener("keydown", event => {
-
     if (event.key === "Escape") {
         closeMenuPanels();
     }
 });
 
+
 /* =========================================
-   6. LEVEL DATA — EXACTLY THREE LEVELS
+   6. LEVEL DATA — PHASE 03
 ========================================= */
 
 const rhythmChefLevels = {
-
     1: {
         number: "LEVEL 01",
         title: "The First Recipe",
-
         description:
             "A welcoming introduction to rhythm cooking. Learn to follow the beat and prepare your first recipe.",
-
         difficulty: "★ Beginner",
-
         artwork: "🍓 🥞 🍯",
-
         difficultyClass: "beginner"
     },
 
     2: {
         number: "LEVEL 02",
         title: "The Busy Kitchen",
-
         description:
             "The kitchen gets busier! Follow faster musical cues and keep your cooking rhythm steady.",
-
         difficulty: "★★ Intermediate",
-
         artwork: "🍳 🥕 🥘",
-
         difficultyClass: "intermediate"
     },
 
     3: {
         number: "LEVEL 03",
         title: "The Master Chef Challenge",
-
         description:
             "Take on the final challenge with complex rhythm patterns and a spectacular culinary adventure.",
-
         difficulty: "★★★ Advanced",
-
         artwork: "👑 🍰 ✨",
-
         difficultyClass: "advanced"
     }
-
 };
 
+
 /* =========================================
-   7. PLAY BUTTON — PHASE 2 TO PHASE 3
+   7. PLAY BUTTON — PHASE 02 TO PHASE 03
 ========================================= */
 
-// This is the ONLY Play button listener.
-
 playButton?.addEventListener("click", () => {
-
-    console.log("Opening level selection...");
-
     showScreen(levelSelection);
 
     chefReact(
@@ -374,12 +324,12 @@ playButton?.addEventListener("click", () => {
     playClickSound();
 });
 
+
 /* =========================================
    8. BACK TO MAIN MENU
 ========================================= */
 
 backToMenuButton?.addEventListener("click", () => {
-
     showScreen(mainMenu);
 
     chefReact(
@@ -389,15 +339,19 @@ backToMenuButton?.addEventListener("click", () => {
     playClickSound();
 });
 
+
 /* =========================================
-   9. SELECT A LEVEL — PHASE 3
+   9. LEVEL INTRODUCTION — PHASE 03
+   Levels 02 and 03 use this screen.
+   Level 01 is handled by Phase 05 below.
 ========================================= */
 
 document.querySelectorAll(".level-play").forEach(button => {
-
     button.addEventListener("click", () => {
-
         const levelNumber = button.dataset.level;
+
+        // Level 01 is handled by the playable game system.
+        if (levelNumber === "1") return;
 
         const selectedLevel = rhythmChefLevels[levelNumber];
 
@@ -406,65 +360,58 @@ document.querySelectorAll(".level-play").forEach(button => {
             return;
         }
 
-        // Fill the level introduction
-        introNumber.textContent = selectedLevel.number;
+        if (introNumber) {
+            introNumber.textContent = selectedLevel.number;
+        }
 
-        introTitle.textContent = selectedLevel.title;
+        if (introTitle) {
+            introTitle.textContent = selectedLevel.title;
+        }
 
-        introDescription.textContent =
-            selectedLevel.description;
+        if (introDescription) {
+            introDescription.textContent = selectedLevel.description;
+        }
 
-        introArtwork.textContent =
-            selectedLevel.artwork;
+        if (introArtwork) {
+            introArtwork.textContent = selectedLevel.artwork;
+        }
 
-        introDifficulty.textContent =
-            selectedLevel.difficulty;
+        if (introDifficulty) {
+            introDifficulty.textContent = selectedLevel.difficulty;
+            introDifficulty.className =
+                "difficulty " + selectedLevel.difficultyClass;
+        }
 
-        introDifficulty.className =
-            "difficulty " + selectedLevel.difficultyClass;
-
-        // Show introduction
         showScreen(levelIntroduction);
 
-        chefReact(
-            "A new recipe! Let's get ready, chef!"
-        );
+        chefReact("A new recipe! Let's get ready, chef!");
 
         playClickSound();
 
-        console.log(
-            "Selected level:",
-            selectedLevel.title
-        );
+        console.log("Selected level:", selectedLevel.title);
     });
-
 });
+
 
 /* =========================================
    10. BACK TO LEVEL SELECTION
 ========================================= */
 
 backToLevelsButton?.addEventListener("click", () => {
-
     showScreen(levelSelection);
 
-    chefReact(
-        "Choose your next cooking challenge!"
-    );
+    chefReact("Choose your next cooking challenge!");
 
     playClickSound();
 });
+
 
 /* =========================================
    11. INITIAL GAME STATE
 ========================================= */
 
 function initializeGame() {
-
-    // Start at the main menu
     showScreen(mainMenu);
-
-    // Sound starts OFF until the player enables it
     updateSoundInterface();
 
     console.log("--------------------------------");
@@ -472,784 +419,885 @@ function initializeGame() {
     console.log("Phase 1: Kitchen and Chef");
     console.log("Phase 2: Main Menu and Settings");
     console.log("Phase 3: Level Selection");
+    console.log("Phase 4: Gameplay Interface");
+    console.log("Phase 5: Playable Level 01");
     console.log("Available Levels: 3");
-    console.log("Phase 4: Not Implemented");
     console.log("--------------------------------");
 }
 
-// Start the game once the page is ready
 initializeGame();
 
-/* =========================================
-   PHASE 04 — LEVEL 01 GAMEPLAY
-========================================= */
-
-const levelOneGame = document.getElementById("levelOneGame");
-
-const recipeIntroduction = document.getElementById("recipeIntroduction");
-const rhythmGameplay = document.getElementById("rhythmGameplay");
-const levelCompleteScreen = document.getElementById("levelCompleteScreen");
-
-const startCookingButton = document.getElementById("startCookingButton");
-const exitLevelButton = document.getElementById("exitLevelButton");
-
-const chopStage = document.getElementById("chopStage");
-const mixStage = document.getElementById("mixStage");
-const flipStage = document.getElementById("flipStage");
-
-const chopButton = document.getElementById("chopButton");
-const flipButton = document.getElementById("flipButton");
-
-const chopMarker = document.getElementById("chopMarker");
-const flipMarker = document.getElementById("flipMarker");
-
-const scoreValue = document.getElementById("scoreValue");
-const comboValue = document.getElementById("comboValue");
-const perfectValue = document.getElementById("perfectValue");
-const recipeProgress = document.getElementById("recipeProgress");
-
-const actionNumber = document.getElementById("actionNumber");
-const actionTitle = document.getElementById("actionTitle");
-const actionDescription = document.getElementById("actionDescription");
-const actionFeedback = document.getElementById("actionFeedback");
-
-const mixSequence = document.getElementById("mixSequence");
-const mixInstruction = document.getElementById("mixInstruction");
-const mixFeedback = document.getElementById("mixFeedback");
-const mixBowl = document.getElementById("mixBowl");
-
-const pancakeArt = document.getElementById("pancakeArt");
-
-const finalScore = document.getElementById("finalScore");
-const finalPerfects = document.getElementById("finalPerfects");
-const finalCombo = document.getElementById("finalCombo");
-const starRating = document.getElementById("starRating");
-const completionMessage = document.getElementById("completionMessage");
-
-const replayLevelButton = document.getElementById("replayLevelButton");
-const completionBackButton = document.getElementById("completionBackButton");
-
 
 /* =========================================
-   GAME STATE
+   PHASE 04 + 05
+   LEVEL 01 — MINI PANCAKE DELIGHT
+   Single integrated gameplay system
 ========================================= */
 
-let levelOneScore = 0;
-let levelOneCombo = 0;
-let levelOneBestCombo = 0;
-let levelOnePerfects = 0;
+(() => {
+    "use strict";
 
-let currentCookingAction = 0;
-let levelOneActive = false;
-let actionLocked = false;
+    const get = id => document.getElementById(id);
 
-let chopPosition = 0;
-let chopDirection = 1;
+    const game = get("levelOneGame");
+    const levelSelectionScreen = get("levelSelection");
 
-let flipPosition = 0;
-let flipDirection = 1;
-
-let chopAnimationFrame = null;
-let flipAnimationFrame = null;
-
-let mixInputIndex = 0;
-
-const mixKeys = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"];
-
-const cookingActions = [
-    {
-        title: "CHOP THE INGREDIENTS",
-        description: "Press SPACE when the moving marker reaches the golden zone."
-    },
-    {
-        title: "MIX THE BATTER",
-        description: "Follow the arrow sequence using your keyboard."
-    },
-    {
-        title: "FLIP THE PANCAKE",
-        description: "Press SPACE or click when the marker reaches the golden zone."
-    }
-];
-
-
-/* =========================================
-   SCREEN MANAGEMENT
-========================================= */
-
-function showLevelOneView(view) {
-
-    [recipeIntroduction, rhythmGameplay, levelCompleteScreen]
-        .forEach(element => element?.classList.add("hidden"));
-
-    view?.classList.remove("hidden");
-}
-
-
-function startLevelOne() {
-
-    resetLevelOne();
-
-    showScreen(levelOneGame);
-
-    showLevelOneView(recipeIntroduction);
-
-    chefReact("Today we're making Mini Pancake Delight!");
-
-    levelOneActive = false;
-}
-
-
-function resetLevelOne() {
-
-    stopRhythmAnimations();
-
-    levelOneScore = 0;
-    levelOneCombo = 0;
-    levelOneBestCombo = 0;
-    levelOnePerfects = 0;
-
-    currentCookingAction = 0;
-    levelOneActive = false;
-    actionLocked = false;
-    mixInputIndex = 0;
-
-    updateLevelOneStats();
-
-    if (actionFeedback) {
-        actionFeedback.textContent = "Let's cook!";
-        actionFeedback.className = "action-feedback";
-    }
-
-    if (recipeProgress) {
-        recipeProgress.style.width = "0%";
-    }
-}
-
-
-function exitLevelOne() {
-
-    levelOneActive = false;
-
-    stopRhythmAnimations();
-
-    showScreen(levelSelection);
-
-    chefReact("Choose your next cooking adventure!");
-
-    playClickSound();
-}
-
-
-/* =========================================
-   START COOKING
-========================================= */
-
-startCookingButton?.addEventListener("click", () => {
-
-    if (levelOneActive) return;
-
-    levelOneActive = true;
-
-    currentCookingAction = 0;
-
-    showLevelOneView(rhythmGameplay);
-
-    loadCookingAction(0);
-
-    chefReact("Let's chop those ingredients!");
-
-    playClickSound();
-});
-
-
-/* =========================================
-   STATS AND SCORING
-========================================= */
-
-function updateLevelOneStats() {
-
-    if (scoreValue) {
-        scoreValue.textContent =
-            String(levelOneScore).padStart(4, "0");
-    }
-
-    if (comboValue) {
-        comboValue.textContent = levelOneCombo;
-    }
-
-    if (perfectValue) {
-        perfectValue.textContent = levelOnePerfects;
-    }
-
-    if (recipeProgress) {
-        recipeProgress.style.width =
-            `${(currentCookingAction / 3) * 100}%`;
-    }
-}
-
-
-function awardTimingResult(result) {
-
-    if (!levelOneActive || actionLocked) return;
-
-    let points = 0;
-
-    if (result === "perfect") {
-
-        points = 100;
-
-        levelOnePerfects++;
-        levelOneCombo++;
-
-        actionFeedback.textContent = "PERFECT! +100 ✨";
-        actionFeedback.className = "action-feedback perfect";
-
-    } else if (result === "good") {
-
-        points = 60;
-
-        levelOneCombo++;
-
-        actionFeedback.textContent = "GOOD TIMING! +60";
-        actionFeedback.className = "action-feedback good";
-
-    } else {
-
-        points = 0;
-
-        levelOneCombo = 0;
-
-        actionFeedback.textContent = "MISSED! Try the next beat.";
-        actionFeedback.className = "action-feedback missed";
-    }
-
-    levelOneScore += points;
-
-    levelOneBestCombo = Math.max(
-        levelOneBestCombo,
-        levelOneCombo
-    );
-
-    updateLevelOneStats();
-
-    showFloatingPoints(points, result);
-
-    if (result !== "missed") {
-        playClickSound();
-    }
-}
-
-
-function showFloatingPoints(points, result) {
-
-    if (points <= 0) return;
-
-    const floating = document.createElement("div");
-
-    floating.className = "floating-points";
-
-    floating.textContent =
-        result === "perfect" ? `+${points} PERFECT!` : `+${points}`;
-
-    floating.style.left = "50%";
-    floating.style.top = "55%";
-
-    levelOneGame.appendChild(floating);
-
-    floating.addEventListener("animationend", () => {
-        floating.remove();
-    }, { once: true });
-}
-
-
-/* =========================================
-   ACTION NAVIGATION
-========================================= */
-
-function loadCookingAction(index) {
-
-    if (!levelOneActive) return;
-
-    stopRhythmAnimations();
-
-    actionLocked = false;
-
-    currentCookingAction = index;
-
-    if (index >= 3) {
-        completeLevelOne();
+    if (!game) {
+        console.error(
+            "RHYTHM CHEF: #levelOneGame was not found. Check the Phase 04 HTML."
+        );
         return;
     }
 
-    const action = cookingActions[index];
+    if (game.dataset.phase05Ready === "true") return;
+    game.dataset.phase05Ready = "true";
 
-    actionNumber.textContent = `ACTION 0${index + 1} / 03`;
-    actionTitle.textContent = action.title;
-    actionDescription.textContent = action.description;
 
-    [chopStage, mixStage, flipStage].forEach(stage => {
-        stage.classList.add("hidden");
-    });
+    /* =====================================
+       12. GAME HTML ELEMENTS
+    ===================================== */
 
-    if (index === 0) {
+    const recipeIntro = get("recipeIntroduction");
+    const gameplay = get("rhythmGameplay");
+    const completion = get("levelCompleteScreen");
 
-        chopStage.classList.remove("hidden");
+    const startButton = get("startCookingButton");
+    const exitButton = get("exitLevelButton");
+    const replayButton = get("replayLevelButton");
+    const completionBackButton = get("completionBackButton");
 
-        actionFeedback.textContent = "Find the rhythm!";
+    const chopStage = get("chopStage");
+    const mixStage = get("mixStage");
+    const flipStage = get("flipStage");
 
-        startChopAnimation();
+    const chopButton = get("chopButton");
+    const flipButton = get("flipButton");
 
-        chefReact("Chop carefully, chef!");
+    const chopMarker = get("chopMarker");
+    const flipMarker = get("flipMarker");
 
-    } else if (index === 1) {
+    const scoreValue = get("scoreValue");
+    const comboValue = get("comboValue");
+    const perfectValue = get("perfectValue");
+    const recipeProgress = get("recipeProgress");
 
-        mixStage.classList.remove("hidden");
+    const actionNumber = get("actionNumber");
+    const actionTitle = get("actionTitle");
+    const actionDescription = get("actionDescription");
+    const actionFeedback = get("actionFeedback");
 
-        setupMixChallenge();
+    const mixSequenceDisplay = get("mixSequence");
+    const mixFeedback = get("mixFeedback");
+    const mixBowl = get("mixBowl");
 
-        chefReact("Now let's mix everything together!");
+    const pancakeArt = get("pancakeArt");
 
-    } else if (index === 2) {
+    const finalScore = get("finalScore");
+    const finalPerfects = get("finalPerfects");
+    const finalCombo = get("finalCombo");
+    const starRating = get("starRating");
+    const completionMessage = get("completionMessage");
 
-        flipStage.classList.remove("hidden");
 
-        startFlipAnimation();
+    /* =====================================
+       13. GAME STATE
+    ===================================== */
 
-        chefReact("Time for the perfect pancake flip!");
+    const TOTAL_ACTIONS = 11;
+
+    const arrowSets = [
+        ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"],
+        ["ArrowUp", "ArrowLeft", "ArrowDown", "ArrowRight"],
+        ["ArrowRight", "ArrowUp", "ArrowLeft", "ArrowDown"]
+    ];
+
+    const arrowSymbols = {
+        ArrowLeft: "←",
+        ArrowRight: "→",
+        ArrowUp: "↑",
+        ArrowDown: "↓"
+    };
+
+    const state = {
+        score: 0,
+        combo: 0,
+        bestCombo: 0,
+        perfects: 0,
+        progress: 0,
+
+        chopCount: 0,
+        mixRound: 0,
+        mixIndex: 0,
+        flipCount: 0,
+
+        sequence: [],
+
+        stage: "intro",
+        locked: false,
+        running: false,
+
+        markerPosition: 0,
+        animationId: null,
+
+        lastActionTime: 0,
+        session: 0
+    };
+
+
+    /* =====================================
+       14. SCREEN MANAGEMENT
+    ===================================== */
+
+    function showOnly(target) {
+        document.querySelectorAll(".screen").forEach(screen => {
+            screen.classList.add("hidden");
+        });
+
+        target?.classList.remove("hidden");
     }
 
-    updateLevelOneStats();
-}
+    function showView(target) {
+        [recipeIntro, gameplay, completion].forEach(view => {
+            view?.classList.add("hidden");
+        });
 
-
-function finishCookingAction() {
-
-    if (!levelOneActive) return;
-
-    actionLocked = true;
-
-    stopRhythmAnimations();
-
-    currentCookingAction++;
-
-    if (recipeProgress) {
-        recipeProgress.style.width =
-            `${(currentCookingAction / 3) * 100}%`;
+        target?.classList.remove("hidden");
     }
 
-    setTimeout(() => {
 
-        if (!levelOneActive) return;
+    /* =====================================
+       15. SCORE AND PROGRESS
+    ===================================== */
 
-        loadCookingAction(currentCookingAction);
-
-    }, 1000);
-}
-
-
-/* =========================================
-   CHOP — MOVING RHYTHM
-========================================= */
-
-function startChopAnimation() {
-
-    chopPosition = 0;
-    chopDirection = 1;
-
-    const track = document.getElementById("chopTrack");
-
-    if (!track || !chopMarker) return;
-
-    function animate() {
-
-        if (!levelOneActive || currentCookingAction !== 0) return;
-
-        const maximum = track.clientWidth - chopMarker.offsetWidth;
-
-        chopPosition += 3.5 * chopDirection;
-
-        if (chopPosition >= maximum) {
-            chopPosition = maximum;
-            chopDirection = -1;
+    function updateScore() {
+        if (scoreValue) {
+            scoreValue.textContent =
+                String(state.score).padStart(4, "0");
         }
 
-        if (chopPosition <= 0) {
-            chopPosition = 0;
-            chopDirection = 1;
+        if (comboValue) {
+            comboValue.textContent = state.combo;
         }
 
-        chopMarker.style.left = `${chopPosition}px`;
-
-        chopAnimationFrame = requestAnimationFrame(animate);
-    }
-
-    chopAnimationFrame = requestAnimationFrame(animate);
-}
-
-
-function handleChop() {
-
-    if (!levelOneActive || currentCookingAction !== 0 || actionLocked) return;
-
-    const track = document.getElementById("chopTrack");
-
-    if (!track) return;
-
-    const markerCenter =
-        chopPosition + chopMarker.offsetWidth / 2;
-
-    const targetCenter = track.clientWidth / 2;
-
-    const distance = Math.abs(markerCenter - targetCenter);
-
-    if (distance <= 20) {
-
-        awardTimingResult("perfect");
-
-    } else if (distance <= 45) {
-
-        awardTimingResult("good");
-
-    } else {
-
-        awardTimingResult("missed");
-    }
-
-    if (levelOneCombo >= 5) {
-        chefReact("Wonderful rhythm! Keep going!");
-    }
-
-    // Complete after five attempts.
-    chopAttempts++;
-
-    if (chopAttempts >= 5) {
-        finishCookingAction();
-    }
-}
-
-let chopAttempts = 0;
-
-
-/* =========================================
-   MIX — SEQUENCE CHALLENGE
-========================================= */
-
-function setupMixChallenge() {
-
-    mixInputIndex = 0;
-
-    mixKeys.forEach((key, index) => {
-
-        const arrow = mixSequence.children[index];
-
-        arrow.classList.remove("active", "completed");
-    });
-
-    updateMixSequence();
-
-    mixFeedback.textContent = "Press the arrows in order!";
-}
-
-
-function updateMixSequence() {
-
-    [...mixSequence.children].forEach((arrow, index) => {
-
-        arrow.classList.remove("active", "completed");
-
-        if (index < mixInputIndex) {
-            arrow.classList.add("completed");
+        if (perfectValue) {
+            perfectValue.textContent = state.perfects;
         }
 
-        if (index === mixInputIndex) {
-            arrow.classList.add("active");
+        if (recipeProgress) {
+            const percentage =
+                (state.progress / TOTAL_ACTIONS) * 100;
+
+            recipeProgress.style.width =
+                `${Math.min(100, percentage)}%`;
         }
-    });
+    }
 
-    if (mixInputIndex === mixKeys.length) {
+    function feedback(message, type = "") {
+        if (!actionFeedback) return;
 
-        mixFeedback.textContent = "Perfect mixing! ✨";
+        actionFeedback.textContent = message;
+        actionFeedback.className = `action-feedback ${type}`;
+    }
 
-        awardTimingResult("perfect");
+    function playGameTone(frequency) {
+        if (!soundEnabled || !audioContext || !masterGain) return;
 
-        mixBowl.classList.add("mixing");
+        try {
+            const oscillator = audioContext.createOscillator();
+            const gain = audioContext.createGain();
+
+            oscillator.type = "sine";
+            oscillator.frequency.value = frequency;
+
+            gain.gain.setValueAtTime(
+                0.0001,
+                audioContext.currentTime
+            );
+
+            gain.gain.exponentialRampToValueAtTime(
+                0.12,
+                audioContext.currentTime + 0.015
+            );
+
+            gain.gain.exponentialRampToValueAtTime(
+                0.0001,
+                audioContext.currentTime + 0.13
+            );
+
+            oscillator.connect(gain);
+            gain.connect(masterGain);
+
+            oscillator.start();
+            oscillator.stop(audioContext.currentTime + 0.14);
+        } catch (error) {
+            console.warn("Game sound unavailable.");
+        }
+    }
+
+    function scoreAction(result) {
+        if (result === "perfect") {
+            state.combo++;
+            state.perfects++;
+
+            state.bestCombo = Math.max(
+                state.bestCombo,
+                state.combo
+            );
+
+            const multiplier =
+                1 + Math.floor((state.combo - 1) / 5) * 0.25;
+
+            const points = Math.round(100 * multiplier);
+
+            state.score += points;
+
+            feedback(`PERFECT! +${points} points! ✨`, "perfect");
+            playGameTone(880);
+
+        } else if (result === "good") {
+            state.combo++;
+
+            state.bestCombo = Math.max(
+                state.bestCombo,
+                state.combo
+            );
+
+            const multiplier =
+                1 + Math.floor((state.combo - 1) / 5) * 0.25;
+
+            const points = Math.round(60 * multiplier);
+
+            state.score += points;
+
+            feedback(`GOOD RHYTHM! +${points} points!`, "good");
+            playGameTone(620);
+
+        } else {
+            state.combo = 0;
+
+            feedback(
+                "MISS! Find the rhythm and try the next move.",
+                "miss"
+            );
+
+            playGameTone(180);
+        }
+
+        state.progress++;
+        updateScore();
+    }
+
+
+    /* =====================================
+       16. TIMING MARKER
+    ===================================== */
+
+    function evaluateTiming() {
+        const distance = Math.abs(state.markerPosition - 50);
+
+        if (distance <= 5) return "perfect";
+        if (distance <= 13) return "good";
+
+        return "miss";
+    }
+
+    function stopMarker() {
+        state.running = false;
+
+        if (state.animationId !== null) {
+            cancelAnimationFrame(state.animationId);
+            state.animationId = null;
+        }
+    }
+
+    function markerLoop(timestamp) {
+        if (!state.running) return;
+
+        const elapsed = timestamp / 1000;
+        const wave = (Math.sin(elapsed * 2.6) + 1) / 2;
+
+        state.markerPosition = wave * 100;
+
+        if (chopMarker && state.stage === "chop") {
+            chopMarker.style.left =
+                `${state.markerPosition}%`;
+        }
+
+        if (flipMarker && state.stage === "flip") {
+            flipMarker.style.left =
+                `${state.markerPosition}%`;
+        }
+
+        state.animationId = requestAnimationFrame(markerLoop);
+    }
+
+    function startMarker() {
+        stopMarker();
+
+        state.running = true;
+        state.animationId = requestAnimationFrame(markerLoop);
+    }
+
+
+    /* =====================================
+       17. START AND RESET LEVEL
+    ===================================== */
+
+    function startLevelOne() {
+        stopMarker();
+
+        state.session++;
+
+        state.score = 0;
+        state.combo = 0;
+        state.bestCombo = 0;
+        state.perfects = 0;
+        state.progress = 0;
+
+        state.chopCount = 0;
+        state.mixRound = 0;
+        state.mixIndex = 0;
+        state.flipCount = 0;
+
+        state.sequence = [];
+
+        state.stage = "intro";
+        state.locked = false;
+        state.lastActionTime = 0;
+
+        if (pancakeArt) {
+            pancakeArt.classList.remove("cooked", "flipping");
+        }
+
+        if (mixBowl) {
+            mixBowl.classList.remove("mixing");
+        }
+
+        const ingredient = document.querySelector(".chop-ingredient");
+
+        if (ingredient) {
+            ingredient.style.transform = "";
+        }
+
+        updateScore();
+
+        feedback("Let's cook!");
+
+        showOnly(game);
+        showView(recipeIntro);
+    }
+
+    function beginCooking() {
+        if (state.stage !== "intro") return;
+
+        state.stage = "chop";
+        state.locked = false;
+
+        showView(gameplay);
+        activateChopStage();
+    }
+
+
+    /* =====================================
+       18. CHOPPING STAGE
+    ===================================== */
+
+    function activateChopStage() {
+        state.stage = "chop";
+        state.locked = false;
+
+        chopStage?.classList.remove("hidden");
+        mixStage?.classList.add("hidden");
+        flipStage?.classList.add("hidden");
+
+        if (actionNumber) {
+            actionNumber.textContent = "STAGE 01 / 03";
+        }
+
+        if (actionTitle) {
+            actionTitle.textContent = "CHOP THE INGREDIENTS";
+        }
+
+        if (actionDescription) {
+            actionDescription.textContent =
+                "Time your chopping when the marker reaches the golden zone.";
+        }
+
+        feedback("Get ready, chef! Complete five chopping actions.");
+
+        startMarker();
+    }
+
+    function handleChop() {
+        if (state.stage !== "chop" || state.locked) return;
+
+        const now = performance.now();
+
+        if (now - state.lastActionTime < 180) return;
+        state.lastActionTime = now;
+
+        const result = evaluateTiming();
+
+        scoreAction(result);
+
+        state.chopCount++;
+
+        const ingredient =
+            document.querySelector(".chop-ingredient");
+
+        if (ingredient) {
+            ingredient.textContent = "🥕";
+            ingredient.style.transform =
+                `scale(${1 - state.chopCount * 0.025})`;
+        }
+
+        if (state.chopCount >= 5) {
+            state.locked = true;
+            stopMarker();
+
+            feedback(
+                "Ingredients chopped! Moving to the mixing station.",
+                "perfect"
+            );
+
+            const session = state.session;
+
+            setTimeout(() => {
+                if (session !== state.session) return;
+                if (state.stage !== "chop") return;
+
+                activateMixStage();
+            }, 1100);
+        }
+    }
+
+
+    /* =====================================
+       19. MIXING STAGE
+    ===================================== */
+
+    function activateMixStage() {
+        state.stage = "mix";
+        state.locked = false;
+
+        state.mixRound = 0;
+        state.mixIndex = 0;
+
+        chopStage?.classList.add("hidden");
+        mixStage?.classList.remove("hidden");
+        flipStage?.classList.add("hidden");
+
+        if (actionNumber) {
+            actionNumber.textContent = "STAGE 02 / 03";
+        }
+
+        if (actionTitle) {
+            actionTitle.textContent = "MIX THE BATTER";
+        }
+
+        if (actionDescription) {
+            actionDescription.textContent =
+                "Follow the arrow sequence. Complete all three rounds.";
+        }
+
+        createMixControls();
+        loadMixRound();
+    }
+
+    function createMixControls() {
+        if (!mixStage || get("phase05MixControls")) return;
+
+        const controls = document.createElement("div");
+
+        controls.id = "phase05MixControls";
+        controls.className = "mix-controls";
+
+        Object.entries(arrowSymbols).forEach(([key, symbol]) => {
+            const button = document.createElement("button");
+
+            button.type = "button";
+            button.textContent = symbol;
+            button.setAttribute("aria-label", key);
+
+            button.addEventListener("click", () => {
+                handleMixInput(key);
+            });
+
+            controls.appendChild(button);
+        });
+
+        mixStage.appendChild(controls);
+    }
+
+    function loadMixRound() {
+        if (!mixSequenceDisplay) return;
+
+        state.sequence = arrowSets[state.mixRound];
+        state.mixIndex = 0;
+
+        mixSequenceDisplay.innerHTML = "";
+
+        state.sequence.forEach((key, index) => {
+            const item = document.createElement("span");
+
+            item.textContent = arrowSymbols[key];
+
+            if (index === 0) {
+                item.classList.add("current");
+            }
+
+            mixSequenceDisplay.appendChild(item);
+        });
+
+        if (mixFeedback) {
+            mixFeedback.textContent =
+                `Round ${state.mixRound + 1} of 3 — follow the arrows!`;
+
+            mixFeedback.className = "mix-feedback";
+        }
+    }
+
+    function handleMixInput(key) {
+        if (state.stage !== "mix" || state.locked) return;
+        if (!arrowSymbols[key]) return;
+
+        const expected = state.sequence[state.mixIndex];
+
+        const items =
+            mixSequenceDisplay?.querySelectorAll("span");
+
+        if (!items?.length) return;
+
+        if (key !== expected) {
+            state.combo = 0;
+            updateScore();
+
+            if (mixFeedback) {
+                mixFeedback.textContent =
+                    "Not quite! Start this sequence again.";
+
+                mixFeedback.className = "mix-feedback miss";
+            }
+
+            state.mixIndex = 0;
+
+            items.forEach((item, index) => {
+                item.classList.toggle("current", index === 0);
+                item.classList.remove("done");
+            });
+
+            mixBowl?.classList.remove("mixing");
+
+            return;
+        }
+
+        items[state.mixIndex].classList.remove("current");
+        items[state.mixIndex].classList.add("done");
+
+        state.mixIndex++;
+
+        if (mixBowl) {
+            mixBowl.classList.add("mixing");
+
+            const session = state.session;
+
+            setTimeout(() => {
+                if (session === state.session) {
+                    mixBowl.classList.remove("mixing");
+                }
+            }, 350);
+        }
+
+        if (state.mixIndex < state.sequence.length) {
+            items[state.mixIndex].classList.add("current");
+
+            if (mixFeedback) {
+                mixFeedback.textContent =
+                    "Good! Keep following the sequence.";
+            }
+
+            return;
+        }
+
+        state.locked = true;
+
+        scoreAction("perfect");
+
+        if (mixFeedback) {
+            mixFeedback.textContent =
+                "Perfect sequence! Batter mixed!";
+
+            mixFeedback.className = "mix-feedback perfect";
+        }
+
+        state.mixRound++;
+
+        const session = state.session;
 
         setTimeout(() => {
-            mixBowl.classList.remove("mixing");
-            finishCookingAction();
-        }, 750);
+            if (session !== state.session) return;
+            if (state.stage !== "mix") return;
+
+            if (state.mixRound >= 3) {
+                activateFlipStage();
+            } else {
+                state.locked = false;
+                loadMixRound();
+            }
+        }, 850);
     }
-}
 
 
-function handleMixKey(key) {
+    /* =====================================
+       20. FLIPPING STAGE
+    ===================================== */
 
-    if (!levelOneActive || currentCookingAction !== 1 || actionLocked) return;
+    function activateFlipStage() {
+        stopMarker();
 
-    if (key === mixKeys[mixInputIndex]) {
+        state.stage = "flip";
+        state.locked = false;
+        state.flipCount = 0;
+        state.lastActionTime = 0;
 
-        mixInputIndex++;
+        chopStage?.classList.add("hidden");
+        mixStage?.classList.add("hidden");
+        flipStage?.classList.remove("hidden");
 
-        mixFeedback.textContent = "Nice move!";
-
-        mixBowl.classList.remove("mixing");
-
-        void mixBowl.offsetWidth;
-
-        mixBowl.classList.add("mixing");
-
-        playClickSound();
-
-        updateMixSequence();
-
-    } else {
-
-        mixInputIndex = 0;
-
-        levelOneCombo = 0;
-
-        updateLevelOneStats();
-
-        mixFeedback.textContent = "Not quite! Try the sequence again.";
-
-        updateMixSequence();
-    }
-}
-
-
-/* =========================================
-   FLIP — TIMING CHALLENGE
-========================================= */
-
-function startFlipAnimation() {
-
-    flipPosition = 0;
-    flipDirection = 1;
-
-    function animate() {
-
-        if (!levelOneActive || currentCookingAction !== 2) return;
-
-        const track = document.querySelector(".flip-meter-track");
-
-        if (!track || !flipMarker) return;
-
-        const maximum = track.clientWidth - flipMarker.offsetWidth;
-
-        flipPosition += 3.2 * flipDirection;
-
-        if (flipPosition >= maximum) {
-            flipPosition = maximum;
-            flipDirection = -1;
+        if (actionNumber) {
+            actionNumber.textContent = "STAGE 03 / 03";
         }
 
-        if (flipPosition <= 0) {
-            flipPosition = 0;
-            flipDirection = 1;
+        if (actionTitle) {
+            actionTitle.textContent = "COOK AND FLIP";
         }
 
-        flipMarker.style.left = `${flipPosition}px`;
+        if (actionDescription) {
+            actionDescription.textContent =
+                "Watch the timing marker and flip the pancake at the right moment.";
+        }
 
-        flipAnimationFrame = requestAnimationFrame(animate);
+        pancakeArt?.classList.add("cooked");
+
+        feedback("The pan is ready! Complete three timed flips.");
+
+        startMarker();
     }
 
-    flipAnimationFrame = requestAnimationFrame(animate);
-}
+    function handleFlip() {
+        if (state.stage !== "flip" || state.locked) return;
 
+        const now = performance.now();
 
-function handleFlip() {
+        if (now - state.lastActionTime < 180) return;
+        state.lastActionTime = now;
 
-    if (!levelOneActive || currentCookingAction !== 2 || actionLocked) return;
+        const result = evaluateTiming();
 
-    const track = document.querySelector(".flip-meter-track");
+        scoreAction(result);
 
-    if (!track) return;
+        state.flipCount++;
 
-    const markerCenter =
-        flipPosition + flipMarker.offsetWidth / 2;
+        if (pancakeArt) {
+            pancakeArt.classList.remove("flipping");
 
-    const targetCenter = track.clientWidth / 2;
+            void pancakeArt.offsetWidth;
 
-    const distance = Math.abs(markerCenter - targetCenter);
+            pancakeArt.classList.add("flipping");
+        }
 
-    if (distance <= 22) {
+        if (state.flipCount >= 3) {
+            state.locked = true;
 
-        awardTimingResult("perfect");
+            stopMarker();
 
-    } else if (distance <= 48) {
+            feedback(
+                "Beautiful flip! Your pancake is ready!",
+                "perfect"
+            );
 
-        awardTimingResult("good");
+            const session = state.session;
 
-    } else {
-
-        awardTimingResult("missed");
+            setTimeout(() => {
+                if (session !== state.session) return;
+                finishLevel();
+            }, 1000);
+        }
     }
 
-    pancakeArt.classList.remove("flipping");
 
-    void pancakeArt.offsetWidth;
+    /* =====================================
+       21. LEVEL COMPLETION
+    ===================================== */
 
-    pancakeArt.classList.add("flipping");
+    function finishLevel() {
+        stopMarker();
 
-    finishCookingAction();
-}
+        state.stage = "complete";
+        state.locked = true;
+
+        showView(completion);
+
+        if (finalScore) {
+            finalScore.textContent =
+                String(state.score).padStart(4, "0");
+        }
+
+        if (finalPerfects) {
+            finalPerfects.textContent = state.perfects;
+        }
+
+        if (finalCombo) {
+            finalCombo.textContent = state.bestCombo;
+        }
+
+        let stars = 1;
+
+        if (state.score >= 1400) {
+            stars = 3;
+        } else if (state.score >= 800) {
+            stars = 2;
+        }
+
+        if (starRating) {
+            starRating.textContent =
+                "★ ".repeat(stars) + "☆ ".repeat(3 - stars);
+        }
+
+        if (completionMessage) {
+            completionMessage.textContent =
+                stars === 3
+                    ? "Amazing work, chef! A perfect kitchen performance!"
+                    : stars === 2
+                        ? "Wonderful cooking! Your first recipe is a success!"
+                        : "You did it, chef! Your first pancake is ready!";
+        }
+
+        chefReact(
+            "You did it! Your Mini Pancake Delight is ready!"
+        );
+    }
 
 
-/* =========================================
-   INPUTS — ONE KEYBOARD LISTENER
-========================================= */
+    /* =====================================
+       22. KEYBOARD CONTROLS
+    ===================================== */
 
-document.addEventListener("keydown", event => {
+    document.addEventListener("keydown", event => {
+        if (game.classList.contains("hidden")) return;
 
-    if (!levelOneActive) return;
-
-    if (event.code === "Space") {
-
-        if (currentCookingAction === 0) {
+        if (state.stage === "chop" && event.code === "Space") {
             event.preventDefault();
             handleChop();
+            return;
         }
 
-        if (currentCookingAction === 2) {
+        if (state.stage === "flip" && event.code === "Space") {
             event.preventDefault();
             handleFlip();
+            return;
         }
 
-        return;
-    }
-
-    if (currentCookingAction === 1) {
-
-        if (mixKeys.includes(event.key)) {
-
+        if (
+            state.stage === "mix" &&
+            arrowSymbols[event.key]
+        ) {
             event.preventDefault();
-
-            handleMixKey(event.key);
+            handleMixInput(event.key);
         }
-    }
-});
+    });
 
 
-/* =========================================
-   ACTION BUTTONS
-========================================= */
+    /* =====================================
+       23. BUTTON CONTROLS
+    ===================================== */
 
-chopButton?.addEventListener("click", handleChop);
+    startButton?.addEventListener("click", () => {
+        beginCooking();
+        playClickSound();
+    });
 
-flipButton?.addEventListener("click", handleFlip);
-
-
-/* =========================================
-   STOP ANIMATIONS
-========================================= */
-
-function stopRhythmAnimations() {
-
-    if (chopAnimationFrame !== null) {
-        cancelAnimationFrame(chopAnimationFrame);
-        chopAnimationFrame = null;
-    }
-
-    if (flipAnimationFrame !== null) {
-        cancelAnimationFrame(flipAnimationFrame);
-        flipAnimationFrame = null;
-    }
-}
+    chopButton?.addEventListener("click", handleChop);
+    flipButton?.addEventListener("click", handleFlip);
 
 
-/* =========================================
-   LEVEL COMPLETION
-========================================= */
+    /* =====================================
+       24. EXIT LEVEL
+    ===================================== */
 
-function completeLevelOne() {
+    function exitLevelOne() {
+        state.session++;
 
-    levelOneActive = false;
+        stopMarker();
 
-    stopRhythmAnimations();
+        state.stage = "intro";
+        state.locked = false;
 
-    showLevelOneView(levelCompleteScreen);
+        showScreen(levelSelectionScreen);
 
-    finalScore.textContent =
-        String(levelOneScore).padStart(4, "0");
+        chefReact("Choose your next cooking adventure!");
 
-    finalPerfects.textContent = levelOnePerfects;
-
-    finalCombo.textContent = levelOneBestCombo;
-
-    let stars = 1;
-
-    if (levelOneScore >= 650) {
-        stars = 3;
-    } else if (levelOneScore >= 350) {
-        stars = 2;
+        playClickSound();
     }
 
-    starRating.textContent =
-        "★ ".repeat(stars) + "☆ ".repeat(3 - stars);
-
-    if (stars === 3) {
-        completionMessage.textContent =
-            "A magnificent performance! You're a little kitchen star!";
-    } else if (stars === 2) {
-        completionMessage.textContent =
-            "Lovely cooking! Your rhythm is getting better!";
-    } else {
-        completionMessage.textContent =
-            "Your first recipe is complete! Keep practising!";
-    }
-
-    chefReact("You did it! Your Mini Pancake Delight is ready!");
-
-    updateLevelOneStats();
-}
+    exitButton?.addEventListener("click", exitLevelOne);
 
 
-/* =========================================
-   REPLAY LEVEL
-========================================= */
+    /* =====================================
+       25. REPLAY LEVEL
+    ===================================== */
 
-replayLevelButton?.addEventListener("click", () => {
-
-    startLevelOne();
-
-    playClickSound();
-});
+    replayButton?.addEventListener("click", () => {
+        startLevelOne();
+        playClickSound();
+    });
 
 
-/* =========================================
-   BACK TO LEVEL SELECTION
-========================================= */
+    /* =====================================
+       26. COMPLETION BACK BUTTON
+    ===================================== */
 
-completionBackButton?.addEventListener("click", () => {
-
-    levelOneActive = false;
-
-    stopRhythmAnimations();
-
-    showScreen(levelSelection);
-
-    chefReact("Which recipe shall we try next?");
-
-    playClickSound();
-});
+    completionBackButton?.addEventListener("click", () => {
+        exitLevelOne();
+    });
 
 
-/* =========================================
-   EXIT LEVEL
-========================================= */
+    /* =====================================
+       27. LEVEL 01 SELECTION
+       Intercept Level 01 before the
+       Phase 03 generic introduction listener.
+    ===================================== */
 
-exitLevelButton?.addEventListener("click", () => {
+    document.addEventListener("click", event => {
+        const target = event.target;
 
-    levelOneActive = false;
+        if (!(target instanceof Element)) return;
 
-    stopRhythmAnimations();
+        const levelButton = target.closest(
+            ".level-play[data-level='1']"
+        );
 
-    showScreen(levelSelection);
+        if (!levelButton) return;
 
-    chefReact("Come back when you're ready to cook!");
+        event.preventDefault();
+        event.stopImmediatePropagation();
 
-    playClickSound();
-});
+        startLevelOne();
+
+        chefReact("Today we're making Mini Pancake Delight!");
+
+        playClickSound();
+    }, true);
 
 
-console.log("RHYTHM CHEF — Phase 4 Level 01 loaded.");
+    /* =====================================
+       28. INITIAL GAME SETUP
+    ===================================== */
+
+    updateScore();
+
+    console.log(
+        "RHYTHM CHEF — Integrated Level 01 gameplay loaded."
+    );
+
+})();
